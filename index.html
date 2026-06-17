@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeCharge EV — Clean Energy, Smarter Charging</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #00C49A;
+    --teal-dark: #00A07D;
+    --teal-light: #E0FBF5;
+    --blue: #2563EB;
+    --blue-dark: #1D4ED8;
+    --blue-light: #EFF6FF;
+    --navy: #0A1628;
+    --navy-mid: #0F2040;
+    --navy-light: #162850;
+    --white: #FFFFFF;
+    --off-white: #F8FAFC;
+    --gray-100: #F1F5F9;
+    --gray-200: #E2E8F0;
+    --gray-400: #94A3B8;
+    --gray-600: #475569;
+    --gray-800: #1E293B;
+    --gradient-brand: linear-gradient(135deg, #00C49A 0%, #2563EB 100%);
+    --gradient-dark: linear-gradient(180deg, #0A1628 0%, #0F2040 100%);
+    --font-display: 'Rajdhani', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-accent: 'Space Grotesk', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+  }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.6;
+  }
+
+  /* ========== NAV ========== */
+  nav {
+    position: fixed;
+    top: 24px;
+    left: 5%; right: 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    z-index: 1000;
+    padding: 0 16px 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #1c2136; /* Dark navy pill color from image */
+    border-radius: 8px; /* Slightly rounded corners */
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .nav-center {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .nav-center a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+
+  .nav-center a:hover { color: var(--teal); }
+  .nav-center a svg { width: 12px; height: 12px; opacity: 0.8; }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .btn-shop {
+    background: white;
+    color: #111;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .btn-shop:hover { background: #f0f0f0; }
+
+  .btn-shop-tag {
+    background: var(--blue);
+    color: white;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 5px;
+    border-radius: 4px;
+    position: absolute;
+    top: -6px;
+    right: -8px;
+  }
+
+  .btn-find {
+    background: var(--gradient-brand);
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .btn-find:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-find svg { width: 14px; height: 14px; }
+
+  /* ========== HERO ========== */
+  .hero {
+    min-height: 100vh;
+    padding: 72px 5% 0;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: url('hero_charger.png') center/cover no-repeat;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 22, 40, 0.7) 0%, rgba(10, 22, 40, 0.95) 100%);
+    z-index: 1;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(0,196,154,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0,196,154,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 1;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,196,154,0.12) 0%, transparent 65%);
+    z-index: 1;
+  }
+
+  .hero-glow2 {
+    position: absolute;
+    bottom: -20%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 65%);
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,196,154,0.1);
+    border: 1px solid rgba(0,196,154,0.25);
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: var(--teal);
+    font-weight: 500;
+    margin-bottom: 28px;
+    letter-spacing: 0.4px;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 7vw, 84px);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 .gradient-text {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gradient-brand);
+    color: white;
+    padding: 16px 32px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0,196,154,0.3);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: white;
+    padding: 16px 32px;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 16px;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.35);
+  }
+
+  .hero-visual {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 420px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .stat-item { text-align: left; }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ========== TRUST BAR ========== */
+  .trust-bar {
+    background: rgba(255,255,255,0.03);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 24px 5%;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .trust-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+  }
+
+  .trust-items {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 500;
+  }
+
+  .trust-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--teal);
+    flex-shrink: 0;
+  }
+
+  /* ========== SECTION COMMON ========== */
+  section {
+    padding: 100px 5%;
+    position: relative;
+  }
+
+  .section-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.55);
+    max-width: 580px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ========== WHY SECTION ========== */
+  .why-section {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+  }
+
+  .why-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .why-header .section-sub {
+    margin: 0 auto;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .why-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 36px 32px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gradient-brand);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .why-card:hover {
+    background: rgba(0,196,154,0.05);
+    border-color: rgba(0,196,154,0.2);
+    transform: translateY(-4px);
+  }
+
+  .why-card:hover::before { opacity: 1; }
+
+  .why-icon {
+    width: 52px;
+    height: 52px;
+    background: rgba(0,196,154,0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+  }
+
+  .why-icon svg {
+    width: 26px;
+    height: 26px;
+    stroke: var(--teal);
+  }
+
+  .why-card h3 {
+    font-family: var(--font-accent);
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: white;
+  }
+
+  .why-card p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.65;
+  }
+
+  /* ========== PRODUCTS ========== */
+  .products-section {
+    background: var(--navy-mid);
+  }
+
+  .products-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 50px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 12px;
+    padding: 6px;
+    width: fit-content;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .tab-btn {
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.5);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .tab-btn.active {
+    background: var(--gradient-brand);
+    color: white;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .product-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .product-card:hover {
+    border-color: rgba(0,196,154,0.3);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.4);
+  }
+
+  .product-img {
+    height: 200px;
+    background: linear-gradient(135deg, #0F2040 0%, #162850 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-img img {
+    transition: transform 0.3s ease;
+  }
+
+  .product-card:hover .product-img img {
+    transform: scale(1.05);
+  }
+
+  .product-img-inner {
+    width: 120px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .charger-visual {
+    position: relative;
+    width: 90px;
+    height: 140px;
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(0,196,154,0.15);
+    border: 1px solid rgba(0,196,154,0.3);
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--teal);
+    letter-spacing: 0.5px;
+    z-index: 2;
+  }
+
+  .product-info {
+    padding: 24px;
+  }
+
+  .product-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 4px;
+  }
+
+  .product-power {
+    font-size: 13px;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 14px;
+    letter-spacing: 0.3px;
+  }
+
+  .product-features {
+    list-style: none;
+    margin-bottom: 20px;
+  }
+
+  .product-features li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    padding: 4px 0;
+  }
+
+  .feat-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+  }
+
+  .product-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .inquire-btn {
+    background: transparent;
+    border: 1px solid rgba(0,196,154,0.35);
+    color: var(--teal);
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .inquire-btn:hover {
+    background: rgba(0,196,154,0.1);
+    border-color: var(--teal);
+  }
+
+  /* ========== HOW IT WORKS ========== */
+  .how-section {
+    background: linear-gradient(180deg, var(--navy-mid) 0%, var(--navy) 100%);
+  }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step-item {
+    display: flex;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+  }
+
+  .step-item:last-child { border-bottom: none; }
+
+  .step-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(0,196,154,0.1);
+    border: 1px solid rgba(0,196,154,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--teal);
+    flex-shrink: 0;
+  }
+
+  .step-content h4 {
+    font-family: var(--font-accent);
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: white;
+  }
+
+  .step-content p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  .how-visual {
+    position: relative;
+  }
+
+  .how-visual-inner {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 24px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .how-visual-inner::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: -30%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(0,196,154,0.08) 0%, transparent 65%);
+  }
+
+  /* ========== PARTNER SECTION ========== */
+  .partner-section {
+    background: var(--navy);
+  }
+
+  .partner-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .invest-tiers {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .tier-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .tier-card:hover, .tier-card.active {
+    background: rgba(0,196,154,0.06);
+    border-color: rgba(0,196,154,0.25);
+  }
+
+  .tier-name {
+    font-family: var(--font-accent);
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+  }
+
+  .tier-range {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 3px;
+  }
+
+  .tier-returns {
+    text-align: right;
+  }
+
+  .tier-roi {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  .tier-roi-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ========== CONTACT / FORM ========== */
+  .contact-section {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 50%, var(--navy) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 600px;
+    background: radial-gradient(ellipse, rgba(0,196,154,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .contact-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .contact-inner .section-title {
+    font-size: clamp(36px, 5vw, 60px);
+  }
+
+  .contact-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 60px;
+    margin-bottom: 60px;
+  }
+
+  .contact-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 30px 24px;
+    transition: all 0.2s;
+  }
+
+  .contact-card:hover {
+    background: rgba(0,196,154,0.05);
+    border-color: rgba(0,196,154,0.2);
+  }
+
+  .contact-card-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(0,196,154,0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+
+  .contact-card-icon svg {
+    width: 22px;
+    height: 22px;
+    stroke: var(--teal);
+  }
+
+  .contact-card h4 {
+    font-family: var(--font-accent);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: white;
+  }
+
+  .contact-card p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.5;
+  }
+
+  .contact-card a {
+    color: var(--teal);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* ========== FORM ========== */
+  .form-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 48px;
+  }
+
+  .form-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .form-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 8px;
+    letter-spacing: 0.2px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 13px 16px;
+    color: white;
+    font-family: var(--font-body);
+    font-size: 15px;
+    transition: border-color 0.2s;
+    outline: none;
+    appearance: none;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: rgba(255,255,255,0.25);
+  }
+
+  .form-group select {
+    cursor: pointer;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .form-group select option {
+    background: var(--navy-mid);
+    color: white;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: rgba(0,196,154,0.5);
+    background: rgba(0,196,154,0.04);
+  }
+
+  .form-group textarea {
+    height: 100px;
+    resize: none;
+  }
+
+  .form-submit {
+    width: 100%;
+    background: var(--gradient-brand);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: opacity 0.2s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .form-submit:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: #060E1A;
+    padding: 60px 5% 32px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.7;
+    margin-top: 16px;
+    max-width: 300px;
+  }
+
+  .footer-col h5 {
+    font-family: var(--font-accent);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-col a {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--teal); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .footer-bottom p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .footer-bottom span {
+    color: var(--teal);
+  }
+
+  .footer-tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.3px;
+  }
+
+  /* ========== WHATSAPP FLOAT ========== */
+  .wa-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 999;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+  }
+
+  .wa-float:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 32px rgba(37,211,102,0.5);
+  }
+
+  /* ========== CHATBOT ========== */
+  .chatbot-float {
+    position: fixed;
+    bottom: 100px;
+    right: 28px;
+    z-index: 999;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 196, 154, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .chatbot-float:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 32px rgba(0, 196, 154, 0.6);
+  }
+  .chatbot-window {
+    position: fixed;
+    bottom: 165px;
+    right: 28px;
+    z-index: 1000;
+    width: 350px;
+    height: 520px;
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
+  }
+  .chatbot-window.active {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+  .chatbot-header {
+    background: var(--gradient-brand);
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+  }
+  .chatbot-close {
+    cursor: pointer;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  .chatbot-close:hover { background: rgba(255,255,255,0.4); }
+  .chatbot-body {
+    padding: 16px;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .chatbot-msg {
+    background: rgba(255,255,255,0.05);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.9);
+    align-self: flex-start;
+    max-width: 85%;
+  }
+  .chatbot-msg.user {
+    background: rgba(0, 196, 154, 0.2);
+    align-self: flex-end;
+  }
+  .chatbot-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .chatbot-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: white;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s;
+  }
+  .chatbot-btn:hover { background: rgba(255,255,255,0.2); }
+
+  /* Input area and QR */
+  .chatbot-quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 16px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .chatbot-qr-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .chatbot-qr-btn:hover { background: rgba(255,255,255,0.2); }
+
+  .chatbot-input-area {
+    display: flex;
+    padding: 12px 16px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.2);
+  }
+  .chatbot-input-area input {
+    flex: 1;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 8px 16px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+  }
+  .chatbot-input-area button {
+    background: var(--teal);
+    border: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    margin-left: 8px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .typing-indicator {
+    display: flex; gap: 4px; padding: 12px 16px; background: rgba(255,255,255,0.05); border-radius: 8px; align-self: flex-start;
+  }
+  .typing-dot {
+    width: 6px; height: 6px; background: rgba(255,255,255,0.5); border-radius: 50%; animation: typingBounce 1.4s infinite ease-in-out both;
+  }
+  .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+  .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+  @keyframes typingBounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }    transition: background 0.2s;
+  }
+  .chatbot-btn:hover { background: rgba(255,255,255,0.2); }
+
+  /* ========== MISC ========== */
+  .text-teal { color: var(--teal); }
+  .text-center { text-align: center; }
+
+  .cert-row {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  .cert-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  .cert-badge svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--teal);
+  }
+
+  /* ========== SCROLL ANIMATION ========== */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ========== CHARGER SVG ILLUSTRATIONS ========== */
+  .charger-ac {
+    display: block;
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 900px) {
+    .hero-visual { display: none; }
+    .how-grid { grid-template-columns: 1fr; gap: 48px; }
+    .partner-grid { grid-template-columns: 1fr; gap: 48px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .contact-cards { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+  }
+
+  .nav-wrapper { display: flex; flex: 1; justify-content: flex-end; }
+  .mobile-menu-btn { display: none; background: none; border: none; color: white; cursor: pointer; margin-left: auto; }
+  @media (max-width: 900px) {
+    nav { top: 0; left: 0; right: 0; width: 100% !important; padding: 10px 16px; height: 60px; margin: 0; border-radius: 0; border-left: none; border-right: none; border-top: none; box-sizing: border-box; }
+    .nav-logo img { height: 28px !important; max-width: 60vw; object-fit: contain; }
+    .mobile-menu-btn { display: block; }
+    .nav-wrapper {
+      display: none; position: absolute; top: 100%; left: 0; right: 0; width: 100%;
+      background: rgba(28, 33, 54, 0.98); padding: 20px; flex-direction: column; gap: 20px;
+      border-radius: 0 0 8px 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.4); border: none; border-bottom: 1px solid rgba(255,255,255,0.05);
+      z-index: 9999; box-sizing: border-box;
+    }
+    .nav-wrapper.active { display: flex; }
+    .nav-center { position: static; transform: none; flex-direction: column; gap: 16px; align-items: flex-start; width: 100%; }
+    .nav-right { flex-direction: column; align-items: stretch; gap: 16px; width: 100%; }
+    .cursor-dot, .cursor-glow, .cursor-pulse { display: none !important; }
+    body, a, button, input, textarea, select, .product-card, .filter-btn, label { cursor: auto !important; }
+  }
+  @media (max-width: 640px) {
+    .chatbot-window { left: 16px !important; right: 16px !important; width: auto !important; height: 420px !important; bottom: 130px !important; max-width: 100%; box-sizing: border-box; }
+    .chatbot-float { right: 16px !important; bottom: 76px !important; width: 48px !important; height: 48px !important; }
+    .wa-float { right: 16px !important; bottom: 16px !important; width: 48px !important; height: 48px !important; }
+    .wa-float svg, .chatbot-float svg { width: 24px; height: 24px; }
+    section { padding: 70px 5%; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .products-tabs { flex-wrap: wrap; justify-content: center; width: 100%; box-sizing: border-box; }
+    .tab-btn { flex: 1 1 auto; text-align: center; padding: 10px 12px; font-size: 14px; }
+    .tab-btn:first-child { flex: 1 1 100%; }
+    .form-wrapper { padding: 28px 20px; }
+    .hero h1 { font-size: 44px; }
+    .trust-bar { flex-direction: column; gap: 20px; padding: 32px 5%; text-align: center; }
+    .trust-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 8px; width: 100%; justify-items: center; }
+    .trust-item { font-size: 10px; padding: 10px 4px; gap: 6px; width: 100%; flex-direction: column; white-space: normal; justify-content: center; text-align: center; box-sizing: border-box; }
+    .trust-item .trust-icon { width: 22px; height: 22px; margin-bottom: 2px; }
+  }
+  /* ========== GLOW LINES CANVAS ========== */
+  #glowLinesCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+
+  /* ========== SVG SPIN ANIMATIONS ========== */
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes counter-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-360deg); }
+  }
+  /* ========== CUSTOM CURSOR ========== */
+  body, a, button, input, textarea, select, .product-card, .filter-btn, label {
+    cursor: none !important;
+  }
+  .cursor-dot {
+    position: fixed; top: 0; left: 0;
+    width: 6px; height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 100000;
+    box-shadow: 0 0 10px var(--teal), 0 0 20px var(--teal);
+    transition: width 0.2s, height 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+  .cursor-glow {
+    position: fixed; top: 0; left: 0;
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(0, 196, 154, 0.4);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 99999;
+    box-shadow: 0 0 15px rgba(0, 196, 154, 0.2);
+    transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
+  }
+  .cursor-pulse {
+    position: fixed; top: 0; left: 0;
+    width: 6px; height: 6px;
+    background: transparent;
+    border: 2px solid rgba(255, 215, 0, 0.8); /* Yellow/Gold color */
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 99997; /* Below dot, above background */
+    animation: continuousPulse 1.5s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  @keyframes continuousPulse {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; border-width: 2px; }
+    100% { transform: translate(-50%, -50%) scale(8); opacity: 0; border-width: 0.5px; }
+  }
+  .cursor-wave {
+    position: fixed; top: 0; left: 0;
+    width: 36px; height: 36px;
+    border: 2px solid var(--teal);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: none;
+    z-index: 99998;
+    opacity: 1;
+    animation: cursorWaveAnim 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes cursorWaveAnim {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+    100% { transform: translate(-50%, -50%) scale(3.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="cursor-pulse" id="cursorPulse"></div>
+
+<!-- 3D Glow Lines Canvas (Fixed, moves with scroll) -->
+<canvas id="glowLinesCanvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><img src="Logo.jpeg" alt="WeCharge EV" style="height:34px;"></a>
+  
+  <button class="mobile-menu-btn" onclick="document.querySelector('.nav-wrapper').classList.toggle('active')">
+    <svg width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+  </button>
+
+  <div class="nav-wrapper">
+    <div class="nav-center">
+      <a href="#products">Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+      <a href="partner.html">Partner With Us</a>
+      <a href="franchise.html">Franchise</a>
+      <a href="#how-it-works">Discover <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+    
+    <div class="nav-right">
+      <a href="#products" class="btn-shop">
+        Shop 
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span class="btn-shop-tag">Offers</span>
+      </a>
+      <a href="#contact" class="btn-find">
+        Find Charger
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <canvas id="particleCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;"></canvas>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-content fade-in">
+    <div class="hero-badge">Authorized Dealer — goEgo EV Chargers</div>
+    <h1>
+      India's EV Future<br>
+      <span class="gradient-text">Starts Here.</span>
+    </h1>
+    <p class="hero-sub">
+      Premium AC &amp; DC charging solutions for homes, offices, and public spaces. ARAI certified. OCPP ready. Built for Bharat.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Install at Your Location
+      </a>
+      <a href="#partner" class="btn-secondary">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Become a Partner
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">7.4kW</div>
+        <div class="stat-label">Starting capacity</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">360kW</div>
+        <div class="stat-label">Max DC power</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">ARAI</div>
+        <div class="stat-label">Certified products</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24×7</div>
+        <div class="stat-label">Remote monitoring</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero visual removed as per request -->
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar fade-in">
+  <div class="trust-label">Certified by</div>
+  <div class="trust-items">
+    <div class="trust-item">
+      <svg class="trust-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      ARAI Certified
+    </div>
+    <div class="trust-item">
+      <svg class="trust-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      ISO Certified
+    </div>
+    <div class="trust-item">
+      <svg class="trust-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      OCPP 1.6
+    </div>
+    <div class="trust-item">
+      <svg class="trust-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      #StartupIndia
+    </div>
+    <div class="trust-item">
+      <svg class="trust-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 8v4l3 3"/></svg>
+      GCPP Certified
+    </div>
+    <div class="trust-item">
+      <svg class="trust-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      Made in India
+    </div>
+  </div>
+</div>
+
+<!-- WHY WECHARGE -->
+<section class="why-section" id="about">
+  <div class="why-header fade-in">
+    <div class="section-eyebrow">Why WeCharge EV</div>
+    <h2 class="section-title">Everything You Need to<br><span class="text-teal">Go Electric</span></h2>
+    <p class="section-sub">We're not just selling chargers — we're building the charging infrastructure that will power India's electric future, one location at a time.</p>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card fade-in">
+      <div class="why-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <h3>Full Range — AC &amp; DC</h3>
+      <p>From 7.4kW home chargers to 360kW highway-grade DC fast chargers. One partner for your complete EV charging needs.</p>
+    </div>
+
+    <div class="why-card fade-in">
+      <div class="why-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>ARAI &amp; ISO Certified</h3>
+      <p>Every product we supply is government-certified and meets IEC 61851-1/IS 17017 standards. No compromises on safety.</p>
+    </div>
+
+    <div class="why-card fade-in">
+      <div class="why-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 6l5 14 4-8 8 4 5-14-22 4z"/></svg>
+      </div>
+      <h3>Smart App Control</h3>
+      <p>Manage charging sessions, monitor usage, and configure RFID access via the goME mobile app. OCPP 1.6 compatible with all major CPMSs.</p>
+    </div>
+
+    <div class="why-card fade-in">
+      <div class="why-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+      </div>
+      <h3>End-to-End Support</h3>
+      <p>Site survey, installation, commissioning, and AMC support. We don't just deliver hardware — we ensure your charger works perfectly, always.</p>
+    </div>
+
+    <div class="why-card fade-in">
+      <div class="why-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      </div>
+      <h3>Franchise Opportunity</h3>
+      <p>Invest ₹40L–₹1Cr and build your own EV charging business. Revenue sharing model with guaranteed returns and full brand support.</p>
+    </div>
+
+    <div class="why-card fade-in">
+      <div class="why-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <h3>Pan-India Network</h3>
+      <p>Serving residential societies, corporate campuses, malls, hotels, and highway charge parks. GoEgo has a growing national footprint.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="fade-in" style="margin-bottom:50px;">
+    <div class="section-eyebrow">Our Product Range</div>
+    <h2 class="section-title">Chargers for <span class="text-teal">Every Need</span></h2>
+    <p class="section-sub">Authorized dealer for goEgo's complete lineup — from compact home chargers to commercial highway-grade DC dispensers.</p>
+  </div>
+
+  <div class="products-tabs fade-in">
+    <button class="tab-btn active" onclick="filterProducts('all', this)">All Products</button>
+    <button class="tab-btn" onclick="filterProducts('ac', this)">AC Chargers</button>
+    <button class="tab-btn" onclick="filterProducts('dc', this)">DC Fast Chargers</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+
+    <!-- Hawk 7.4kW -->
+    <div class="product-card fade-in" data-type="ac">
+      <div class="product-img">
+        <svg width="100" height="160" viewBox="0 0 100 160" fill="none">
+          <rect x="20" y="10" width="60" height="120" rx="8" fill="#0A1628" stroke="rgba(0,229,255,0.35)" stroke-width="1.5"/>
+          <rect x="28" y="20" width="44" height="30" rx="4" fill="#071525"/>
+          <text x="50" y="38" text-anchor="middle" fill="#00E5FF" font-size="8" font-family="monospace">7.4 kW</text>
+          <rect x="30" y="60" width="40" height="4" rx="2" fill="#071525"/>
+          <rect x="30" y="60" width="30" height="4" rx="2" fill="#00E5FF" opacity="0.8"/>
+          <text x="50" y="80" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-size="6" font-family="monospace" letter-spacing="1">HAWK</text>
+          <circle cx="50" cy="102" r="8" fill="#0A1628" stroke="rgba(0,229,255,0.4)" stroke-width="1.5"/>
+          <path d="M50 110 Q48 125 45 140" stroke="#102a4a" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <rect x="40" y="137" width="10" height="14" rx="2" fill="#0A1628" stroke="rgba(0,229,255,0.3)" stroke-width="1"/>
+        </svg>
+        <div class="product-badge">AC · Home</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">HAWK 7.4</div>
+        <div class="product-power">7.4 kW · Single Phase · AC Type-2</div>
+        <ul class="product-features">
+          <li><span class="feat-dot"></span>Single phase 230V @ 32A</li>
+          <li><span class="feat-dot"></span>BLE + RFID authentication</li>
+          <li><span class="feat-dot"></span>Battery backup optional</li>
+          <li><span class="feat-dot"></span>IP65 rated · Wall &amp; pole mount</li>
+        </ul>
+        <div class="product-cta">
+          <a href="#contact" class="inquire-btn">Enquire Now</a>
+          <span style="font-size:12px;color:rgba(255,255,255,0.3);">~6 kg</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hawk Pro 11kW -->
+    <div class="product-card fade-in" data-type="ac">
+      <div class="product-img">
+        <svg width="100" height="160" viewBox="0 0 100 160" fill="none">
+          <rect x="18" y="8" width="64" height="125" rx="10" fill="#0F2040" stroke="rgba(37,99,235,0.35)" stroke-width="1.5"/>
+          <rect x="26" y="18" width="48" height="33" rx="5" fill="#071525"/>
+          <text x="50" y="37" text-anchor="middle" fill="#2563EB" font-size="9" font-family="monospace">11 kW</text>
+          <rect x="28" y="63" width="44" height="5" rx="2.5" fill="#071525"/>
+          <rect x="28" y="63" width="36" height="5" rx="2.5" fill="#2563EB" opacity="0.8"/>
+          <text x="50" y="82" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-size="7" font-family="monospace" letter-spacing="1">HAWK PRO</text>
+          <rect x="33" y="93" width="34" height="24" rx="4" fill="#071525" stroke="rgba(37,99,235,0.25)" stroke-width="1"/>
+          <circle cx="50" cy="105" r="7" fill="#0A1628" stroke="rgba(37,99,235,0.4)" stroke-width="1.2"/>
+          <path d="M50 116 Q46 130 43 145" stroke="#1a3560" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <rect x="37" y="142" width="12" height="16" rx="3" fill="#0F2040" stroke="rgba(37,99,235,0.3)" stroke-width="1.2"/>
+        </svg>
+        <div class="product-badge" style="color:#2563EB;border-color:rgba(37,99,235,0.3);background:rgba(37,99,235,0.1);">AC · Pro</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">HAWK PRO 11</div>
+        <div class="product-power" style="color:#2563EB;">11 kW · Three Phase · AC Type-2</div>
+        <ul class="product-features">
+          <li><span class="feat-dot" style="background:#2563EB;"></span>Three phase 400V @ 16A</li>
+          <li><span class="feat-dot" style="background:#2563EB;"></span>BLE + RFID authentication</li>
+          <li><span class="feat-dot" style="background:#2563EB;"></span>Battery backup optional</li>
+          <li><span class="feat-dot" style="background:#2563EB;"></span>Dedicated Type-B RCCB</li>
+        </ul>
+        <div class="product-cta">
+          <a href="#contact" class="inquire-btn" style="border-color:rgba(37,99,235,0.35);color:#2563EB;">Enquire Now</a>
+          <span style="font-size:12px;color:rgba(255,255,255,0.3);">~20 kg</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Eagle 7.4kW -->
+    <div class="product-card fade-in" data-type="ac">
+      <div class="product-img">
+        <svg width="100" height="160" viewBox="0 0 100 160" fill="none">
+          <rect x="16" y="20" width="68" height="100" rx="12" fill="#141c2f" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+          <circle cx="50" cy="55" r="16" fill="#071525" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <text x="50" y="58" text-anchor="middle" fill="#ffffff" font-size="8" font-family="monospace">7.4 kW</text>
+          <text x="50" y="90" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="7" font-family="monospace" letter-spacing="2">EAGLE</text>
+          <path d="M50 120 V145" stroke="#1e2c45" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <rect x="45" y="142" width="10" height="15" rx="3" fill="#141c2f" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+        </svg>
+        <div class="product-badge">AC · Wall</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">EAGLE</div>
+        <div class="product-power">7.4 kW · Single Phase · Type-2</div>
+        <ul class="product-features">
+          <li><span class="feat-dot"></span>Compact wall-mount design</li>
+          <li><span class="feat-dot"></span>RFID + goME app control</li>
+          <li><span class="feat-dot"></span>ARAI certified · IP65</li>
+          <li><span class="feat-dot"></span>5m cable length</li>
+        </ul>
+        <div class="product-cta">
+          <a href="#contact" class="inquire-btn">Enquire Now</a>
+          <span style="font-size:12px;color:rgba(255,255,255,0.3);">6 kg</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Falcon 22kW -->
+    <div class="product-card fade-in" data-type="ac">
+      <div class="product-img">
+        <svg width="100" height="160" viewBox="0 0 100 160" fill="none">
+          <rect x="14" y="5" width="72" height="140" rx="6" fill="#0d1425" stroke="rgba(192,132,252,0.4)" stroke-width="1.5"/>
+          <rect x="22" y="15" width="56" height="35" rx="4" fill="#071525"/>
+          <text x="50" y="36" text-anchor="middle" fill="#c084fc" font-size="9" font-family="monospace" font-weight="bold">22 kW</text>
+          <rect x="22" y="60" width="56" height="6" rx="3" fill="#071525"/>
+          <rect x="22" y="60" width="46" height="6" rx="3" fill="#c084fc" opacity="0.8"/>
+          <text x="50" y="85" text-anchor="middle" fill="rgba(255,255,255,0.35)" font-size="8" font-family="monospace" letter-spacing="2">FALCON</text>
+          <circle cx="35" cy="115" r="8" fill="#071525" stroke="rgba(192,132,252,0.5)" stroke-width="1.5"/>
+          <circle cx="65" cy="115" r="8" fill="#071525" stroke="rgba(192,132,252,0.5)" stroke-width="1.5"/>
+        </svg>
+        <div class="product-badge">AC · Commercial</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">FALCON 22</div>
+        <div class="product-power">22 kW · Three Phase · AC Type-2</div>
+        <ul class="product-features">
+          <li><span class="feat-dot"></span>Three phase 400V @ 32A</li>
+          <li><span class="feat-dot"></span>OCPP 1.6 · WiFi/3G/4G</li>
+          <li><span class="feat-dot"></span>RFID + Mobile App</li>
+          <li><span class="feat-dot"></span>Ideal for offices &amp; malls</li>
+        </ul>
+        <div class="product-cta">
+          <a href="#contact" class="inquire-btn">Enquire Now</a>
+          <span style="font-size:12px;color:rgba(255,255,255,0.3);">8 kg</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- KITE 240 DC -->
+    <div class="product-card fade-in" data-type="dc">
+      <div class="product-img">
+        <svg width="100" height="160" viewBox="0 0 100 160" fill="none">
+          <!-- DC charger cabinet style -->
+          <rect x="15" y="5" width="70" height="140" rx="8" fill="#0A1628" stroke="rgba(37,99,235,0.3)" stroke-width="1.5"/>
+          <rect x="22" y="12" width="56" height="40" rx="5" fill="#071525"/>
+          <text x="50" y="30" text-anchor="middle" fill="#2563EB" font-size="8" font-family="monospace" font-weight="700">KITE 240</text>
+          <text x="50" y="42" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="7" font-family="monospace">DC FAST</text>
+          <!-- Multiple connectors -->
+          <rect x="22" y="62" width="24" height="30" rx="4" fill="#071525" stroke="rgba(37,99,235,0.2)" stroke-width="1"/>
+          <circle cx="34" cy="77" r="7" fill="#0A1628" stroke="rgba(37,99,235,0.4)" stroke-width="1.2"/>
+          <rect x="54" y="62" width="24" height="30" rx="4" fill="#071525" stroke="rgba(37,99,235,0.2)" stroke-width="1"/>
+          <circle cx="66" cy="77" r="7" fill="#0A1628" stroke="rgba(37,99,235,0.4)" stroke-width="1.2"/>
+          <!-- LED strips -->
+          <rect x="22" y="100" width="56" height="4" rx="2" fill="#071525"/>
+          <rect x="22" y="100" width="40" height="4" rx="2" fill="#2563EB" opacity="0.8"/>
+          <text x="50" y="118" text-anchor="middle" fill="rgba(255,255,255,0.25)" font-size="7" font-family="monospace" letter-spacing="1">120–240 kW</text>
+          <!-- Cables -->
+          <path d="M34 92 Q28 120 24 150" stroke="#1a3560" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <path d="M66 92 Q72 120 76 150" stroke="#1a3560" stroke-width="8" stroke-linecap="round" fill="none"/>
+        </svg>
+        <div class="product-badge" style="color:#2563EB;border-color:rgba(37,99,235,0.3);background:rgba(37,99,235,0.1);">DC · Fast</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">KITE 240</div>
+        <div class="product-power" style="color:#2563EB;">Up to 240 kW · DC CCS2 · Highway</div>
+        <ul class="product-features">
+          <li><span class="feat-dot" style="background:#2563EB;"></span>30–120 kW per gun</li>
+          <li><span class="feat-dot" style="background:#2563EB;"></span>2–4 dispensers / 4–8 guns</li>
+          <li><span class="feat-dot" style="background:#2563EB;"></span>OCPP 1.6 · 7" TFT touch</li>
+          <li><span class="feat-dot" style="background:#2563EB;"></span>Floor mount · IP54</li>
+        </ul>
+        <div class="product-cta">
+          <a href="#contact" class="inquire-btn" style="border-color:rgba(37,99,235,0.35);color:#2563EB;">Enquire Now</a>
+          <span style="font-size:12px;color:rgba(255,255,255,0.3);">~500 kg</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- KITE 360 DC -->
+    <div class="product-card fade-in" data-type="dc">
+      <div class="product-img">
+        <svg width="100" height="160" viewBox="0 0 100 160" fill="none">
+          <rect x="12" y="4" width="76" height="142" rx="8" fill="#0A1628" stroke="rgba(0,196,154,0.35)" stroke-width="1.5"/>
+          <rect x="20" y="12" width="60" height="40" rx="5" fill="#071525"/>
+          <text x="50" y="30" text-anchor="middle" fill="#00C49A" font-size="8" font-family="monospace" font-weight="700">KITE 360</text>
+          <text x="50" y="42" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="7" font-family="monospace">ULTRA FAST DC</text>
+          <rect x="20" y="60" width="22" height="28" rx="4" fill="#071525" stroke="rgba(0,196,154,0.2)" stroke-width="1"/>
+          <circle cx="31" cy="74" r="6" fill="#0A1628" stroke="rgba(0,196,154,0.45)" stroke-width="1.2"/>
+          <rect x="46" y="60" width="22" height="28" rx="4" fill="#071525" stroke="rgba(0,196,154,0.2)" stroke-width="1"/>
+          <circle cx="57" cy="74" r="6" fill="#0A1628" stroke="rgba(0,196,154,0.45)" stroke-width="1.2"/>
+          <!-- Third connector hint -->
+          <rect x="20" y="96" width="22" height="22" rx="4" fill="#071525" stroke="rgba(0,196,154,0.12)" stroke-width="1" opacity="0.5"/>
+          <rect x="46" y="96" width="22" height="22" rx="4" fill="#071525" stroke="rgba(0,196,154,0.12)" stroke-width="1" opacity="0.5"/>
+          <rect x="20" y="124" width="60" height="4" rx="2" fill="#071525"/>
+          <rect x="20" y="124" width="52" height="4" rx="2" fill="#00C49A" opacity="0.8"/>
+          <text x="50" y="140" text-anchor="middle" fill="rgba(255,255,255,0.25)" font-size="7" font-family="monospace" letter-spacing="1">UP TO 360 kW</text>
+        </svg>
+        <div class="product-badge">DC · Ultra</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">KITE 360</div>
+        <div class="product-power">Up to 360 kW · DC CCS2 · Highway+</div>
+        <ul class="product-features">
+          <li><span class="feat-dot"></span>30–120 kW per gun, 4–6 dispensers</li>
+          <li><span class="feat-dot"></span>4–12 output guns (flexible)</li>
+          <li><span class="feat-dot"></span>Max 600A input · ISO 15118</li>
+          <li><span class="feat-dot"></span>For highways &amp; charge parks</li>
+        </ul>
+        <div class="product-cta">
+          <a href="#contact" class="inquire-btn">Enquire Now</a>
+          <span style="font-size:12px;color:rgba(255,255,255,0.3);">~600 kg</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how-it-works">
+  <div class="how-grid">
+    <div class="fade-in">
+      <div class="section-eyebrow">Simple Process</div>
+      <h2 class="section-title">From Enquiry to <span class="text-teal">Live Charging</span></h2>
+      <div class="steps-list" style="margin-top:40px;">
+        <div class="step-item">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4>Site Assessment</h4>
+            <p>Our team visits your location, evaluates electrical capacity, and recommends the right charger model for your requirements and budget.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4>Proposal &amp; Quotation</h4>
+            <p>Detailed quote including equipment cost, civil &amp; electrical work, and estimated ROI for commercial or franchise installs.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4>Installation &amp; Commissioning</h4>
+            <p>Professional installation by certified engineers. Charger is commissioned, app-connected, and handed over with full training.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h4>Go Live &amp; Support</h4>
+            <p>Your charging station is live. Remote monitoring, AMC, and 24×7 support keep your charger running without interruption.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="how-visual fade-in">
+      <div class="how-visual-inner">
+        <div style="text-align:center;position:relative;z-index:1;">
+          <svg viewBox="0 0 280 300" width="280" height="300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Central charging circle -->
+            <circle cx="140" cy="150" r="80" fill="rgba(0,196,154,0.06)" stroke="rgba(0,196,154,0.15)" stroke-width="1.5" stroke-dasharray="8 6"/>
+            <circle cx="140" cy="150" r="55" fill="rgba(0,196,154,0.05)" stroke="rgba(0,196,154,0.2)" stroke-width="1"/>
+            <circle cx="140" cy="150" r="32" fill="rgba(0,196,154,0.1)" stroke="rgba(0,196,154,0.35)" stroke-width="1.5"/>
+            <!-- Lightning bolt -->
+            <polygon points="150,120 132,148 143,148 130,180 158,148 145,148 158,120" fill="#00C49A" opacity="0.9"/>
+            <g style="transform-origin: 140px 150px; animation: spin 20s linear infinite;">
+              <!-- Connecting lines (Perfectly equal spacing: 0, 72, 144, 216, 288 degrees) -->
+              <!-- 0 deg -->
+              <line x1="140" y1="78" x2="140" y2="98" stroke="rgba(0,196,154,0.2)" stroke-width="1" stroke-dasharray="4 3"/>
+              <!-- 72 deg -->
+              <line x1="209" y1="128" x2="190" y2="134" stroke="rgba(0,196,154,0.2)" stroke-width="1" stroke-dasharray="4 3"/>
+              <!-- 144 deg -->
+              <line x1="182" y1="208" x2="171" y2="192" stroke="rgba(0,196,154,0.2)" stroke-width="1" stroke-dasharray="4 3"/>
+              <!-- 216 deg -->
+              <line x1="98" y1="208" x2="109" y2="192" stroke="rgba(0,196,154,0.2)" stroke-width="1" stroke-dasharray="4 3"/>
+              <!-- 288 deg -->
+              <line x1="71" y1="128" x2="91" y2="134" stroke="rgba(0,196,154,0.2)" stroke-width="1" stroke-dasharray="4 3"/>
+
+              <!-- Application nodes around circle -->
+              <!-- Home (0 deg) -->
+              <g style="transform-origin: 140px 56px; animation: counter-spin 20s linear infinite;">
+                <circle cx="140" cy="56" r="22" fill="#071525" stroke="rgba(0,196,154,0.25)" stroke-width="1.2"/>
+                <text x="140" y="60" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="8" font-family="sans-serif">🏠 Home</text>
+              </g>
+              <!-- Office (72 deg) -->
+              <g style="transform-origin: 229px 121px; animation: counter-spin 20s linear infinite;">
+                <circle cx="229" cy="121" r="22" fill="#071525" stroke="rgba(0,196,154,0.25)" stroke-width="1.2"/>
+                <text x="229" y="125" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="8" font-family="sans-serif">🏢 Office</text>
+              </g>
+              <!-- Highway (144 deg) -->
+              <g style="transform-origin: 195px 226px; animation: counter-spin 20s linear infinite;">
+                <circle cx="195" cy="226" r="22" fill="#071525" stroke="rgba(0,196,154,0.25)" stroke-width="1.2"/>
+                <text x="195" y="227" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="7" font-family="sans-serif">🛣 Highway</text>
+              </g>
+              <!-- Mall (216 deg) -->
+              <g style="transform-origin: 85px 226px; animation: counter-spin 20s linear infinite;">
+                <circle cx="85" cy="226" r="22" fill="#071525" stroke="rgba(0,196,154,0.25)" stroke-width="1.2"/>
+                <text x="85" y="230" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="8" font-family="sans-serif">🛒 Mall</text>
+              </g>
+              <!-- Hotel (288 deg) -->
+              <g style="transform-origin: 51px 121px; animation: counter-spin 20s linear infinite;">
+                <circle cx="51" cy="121" r="22" fill="#071525" stroke="rgba(0,196,154,0.25)" stroke-width="1.2"/>
+                <text x="51" y="125" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="8" font-family="sans-serif">🏨 Hotel</text>
+              </g>
+            </g>
+          </svg>
+
+          <div style="display:flex;justify-content:center;gap:20px;margin-top:16px;">
+            <div style="text-align:center;">
+              <div style="font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;color:#00C49A;">500+</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px;">Installations</div>
+            </div>
+            <div style="width:1px;background:rgba(255,255,255,0.08);"></div>
+            <div style="text-align:center;">
+              <div style="font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;color:#2563EB;">98%</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px;">Uptime</div>
+            </div>
+            <div style="width:1px;background:rgba(255,255,255,0.08);"></div>
+            <div style="text-align:center;">
+              <div style="font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;color:#00C49A;">24h</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px;">Support</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNER / INVEST -->
+<section class="partner-section" id="partner">
+  <div class="partner-grid">
+    <div class="fade-in">
+      <div class="section-eyebrow">Business Opportunity</div>
+      <h2 class="section-title">Partner With Us &amp;<br><span class="text-teal">Earn Every Charge</span></h2>
+      <p class="section-sub" style="margin-bottom:0;">India's EV sector is growing 40%+ annually. Become an authorized charging partner and earn passive income from every kWh dispensed at your station.</p>
+
+      <div class="invest-tiers">
+        <div class="tier-card active">
+          <div>
+            <div class="tier-name">Starter Pack</div>
+            <div class="tier-range">₹0 – ₹50 Lakh · AC Chargers</div>
+          </div>
+          <div class="tier-returns">
+            <div class="tier-roi">Upto ₹50K</div>
+            <div class="tier-roi-label">Monthly Est.</div>
+          </div>
+        </div>
+        <div class="tier-card">
+          <div>
+            <div class="tier-name">Growth Pack</div>
+            <div class="tier-range">₹50L – ₹2.5 Cr · Mixed AC + DC</div>
+          </div>
+          <div class="tier-returns">
+            <div class="tier-roi">₹50K–₹2L</div>
+            <div class="tier-roi-label">Monthly Est.</div>
+          </div>
+        </div>
+        <div class="tier-card">
+          <div>
+            <div class="tier-name">Charge Park</div>
+            <div class="tier-range">₹2.5 Cr+ · Highway / DC Hub</div>
+          </div>
+          <div class="tier-returns">
+            <div class="tier-roi">₹2L+</div>
+            <div class="tier-roi-label">Monthly Est.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-row" style="margin-top:28px;">
+        <div class="cert-badge">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          Authorized Dealer Certificate
+        </div>
+        <div class="cert-badge">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Govt. EV Subsidies Available
+        </div>
+      </div>
+
+      <div style="margin-top:32px;">
+        <a href="#contact" class="btn-primary" style="width:fit-content;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          Register as Partner
+        </a>
+      </div>
+    </div>
+
+    <div class="fade-in">
+      <div class="how-visual-inner" style="height:100%;">
+        <div style="position:relative;z-index:1;">
+          <h3 style="font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;margin-bottom:24px;color:white;">Partner Benefits</h3>
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div style="display:flex;align-items:flex-start;gap:16px;">
+              <div style="width:36px;height:36px;border-radius:8px;background:rgba(0,196,154,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="18" height="18" fill="none" stroke="#00C49A" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <div>
+                <div style="font-size:15px;font-weight:600;color:white;margin-bottom:3px;">Brand Support</div>
+                <div style="font-size:13px;color:rgba(255,255,255,0.45);">Marketing materials, co-branded collateral, and listing on goEgo's national charging map</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:16px;">
+              <div style="width:36px;height:36px;border-radius:8px;background:rgba(0,196,154,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="18" height="18" fill="none" stroke="#00C49A" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </div>
+              <div>
+                <div style="font-size:15px;font-weight:600;color:white;margin-bottom:3px;">Priority Installation</div>
+                <div style="font-size:13px;color:rgba(255,255,255,0.45);">Fast-tracked site assessment and installation within agreed timelines</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:16px;">
+              <div style="width:36px;height:36px;border-radius:8px;background:rgba(0,196,154,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="18" height="18" fill="none" stroke="#00C49A" stroke-width="2" viewBox="0 0 24 24"><path d="M1 3h15v13H1zM16 8l4 2-4 2"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="14.5" cy="18.5" r="2.5"/></svg>
+              </div>
+              <div>
+                <div style="font-size:15px;font-weight:600;color:white;margin-bottom:3px;">Revenue Transparency</div>
+                <div style="font-size:13px;color:rgba(255,255,255,0.45);">Real-time revenue dashboard via goME app with detailed charging analytics</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:16px;">
+              <div style="width:36px;height:36px;border-radius:8px;background:rgba(0,196,154,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="18" height="18" fill="none" stroke="#00C49A" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <div>
+                <div style="font-size:15px;font-weight:600;color:white;margin-bottom:3px;">Government Subsidies</div>
+                <div style="font-size:13px;color:rgba(255,255,255,0.45);">We help you apply for FAME-II and state EV charging incentives</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:16px;">
+              <div style="width:36px;height:36px;border-radius:8px;background:rgba(0,196,154,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="18" height="18" fill="none" stroke="#00C49A" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+              </div>
+              <div>
+                <div style="font-size:15px;font-weight:600;color:white;margin-bottom:3px;">AMC &amp; Maintenance</div>
+                <div style="font-size:13px;color:rgba(255,255,255,0.45);">Annual maintenance contracts ensure maximum uptime and peace of mind</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner fade-in">
+    <div class="section-eyebrow">Get In Touch</div>
+    <h2 class="section-title">Ready to <span class="text-teal">Charge Up</span>?</h2>
+    <p class="section-sub" style="margin:0 auto 0;">Talk to our EV charging experts — for home installation, commercial setup, or franchise partnership. We're just a message away.</p>
+
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-card-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.14 1.22 2 2 0 012.11 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.12a16 16 0 006 6l.46-.46a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <h4>Call / WhatsApp</h4>
+        <p style="margin-bottom:8px;">Available Mon–Sat, 9AM–7PM</p>
+        <a href="https://wa.me/919111323232">+91 91113 23232</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <h4>Email Us</h4>
+        <p style="margin-bottom:8px;">We reply within 24 hours</p>
+        <a href="mailto:info@wechargeev.com">info@wechargeev.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h4>Corporate Office</h4>
+        <p>One Energy for India Pvt. Ltd.<br><a href="#" style="color:rgba(255,255,255,0.4);font-size:13px;">India</a></p>
+      </div>
+    </div>
+
+    <div class="form-wrapper fade-in">
+      <div class="form-title">Send an Enquiry</div>
+      <div class="form-sub">Fill this form and our team will reach out within 24 hours</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>Mobile Number *</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@email.com">
+        </div>
+        <div class="form-group">
+          <label>District / City</label>
+          <input type="text" placeholder="Your district or city">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>I'm interested in</label>
+          <select>
+            <option value="">Select purpose</option>
+            <option>Home / Personal Charging</option>
+            <option>Office / Workplace Charging</option>
+            <option>Commercial Setup (Mall/Hotel)</option>
+            <option>Highway Charge Park</option>
+            <option>Franchise / Partnership</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Investment Range</label>
+          <select>
+            <option value="">Select range</option>
+            <option>Below ₹5 Lakh (Home)</option>
+            <option>₹5L – ₹50L</option>
+            <option>₹50L – ₹2.5 Cr</option>
+            <option>₹2.5 Cr+</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Message (Optional)</label>
+        <textarea placeholder="Tell us about your location and requirements..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit(this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Submit Enquiry
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo"><img src="Logo.jpeg" alt="WeCharge EV" style="height:40px;"></a>
+      <p>One Energy for India Pvt. Ltd. — Authorized dealer for goEgo EV charging solutions. Building India's clean energy future, one charging station at a time.</p>
+      <div class="cert-row" style="margin-top:20px;">
+        <div class="cert-badge" style="font-size:11px;padding:6px 12px;">GST Registered</div>
+        <div class="cert-badge" style="font-size:11px;padding:6px 12px;">Authorized Dealer</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Products</h5>
+      <ul>
+        <li><a href="#products">Hawk 7.4 kW</a></li>
+        <li><a href="#products">Hawk Pro 11 kW</a></li>
+        <li><a href="#products">Eagle 7.4 kW</a></li>
+        <li><a href="#products">Falcon 11/22 kW</a></li>
+        <li><a href="#products">KITE 240/360 kW</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#how-it-works">Home Installation</a></li>
+        <li><a href="#how-it-works">Commercial Setup</a></li>
+        <li><a href="#how-it-works">Charge Park Design</a></li>
+        <li><a href="#how-it-works">AMC &amp; Support</a></li>
+        <li><a href="franchise.html">Franchise</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:+919111323232">+91 91113 23232</a></li>
+        <li><a href="mailto:info@wechargeev.com">info@wechargeev.com</a></li>
+        <li><a href="https://wa.me/919111323232">WhatsApp Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 One Energy for India Pvt. Ltd. All rights reserved. &nbsp;·&nbsp; <span>WeCharge EV</span> — Clean Energy</p>
+    <p class="footer-tagline">Powered by goEgo · ARAI Certified · Made in India 🇮🇳</p>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/919111323232" class="wa-float" target="_blank" aria-label="WhatsApp WeCharge EV">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- CHATBOT -->
+<div class="chatbot-float" id="chatbotBtn" aria-label="Open Chatbot">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+  </svg>
+</div>
+
+<div class="chatbot-window" id="chatbotWindow">
+  <div class="chatbot-header">
+    WeCharge Assistant
+    <div class="chatbot-close" id="chatbotClose">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </div>
+  </div>
+  <div class="chatbot-body" id="chatbotBody">
+    <!-- Messages will be injected here -->
+  </div>
+  <div class="chatbot-quick-replies" id="chatbotQuickReplies"></div>
+  <div class="chatbot-input-area">
+    <input type="text" id="chatbotInput" placeholder="Ask about EV charging..." />
+    <button id="chatbotSendBtn">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  // Close mobile menu on link click
+  document.querySelectorAll('.nav-wrapper a').forEach(link => {
+    link.addEventListener('click', () => {
+      const navWrapper = document.querySelector('.nav-wrapper');
+      if (navWrapper) navWrapper.classList.remove('active');
+    });
+  });
+
+  // Force scroll to top on page load
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  window.scrollTo(0, 0);
+  
+  // Scroll animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Stagger cards
+  document.querySelectorAll('.why-card, .product-card').forEach((card, i) => {
+    card.style.transitionDelay = `${(i % 3) * 0.1}s`;
+  });
+
+  // Product filter
+  function filterProducts(type, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      if (type === 'all' || card.dataset.type === type) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Form submit
+  function handleSubmit(btn) {
+    btn.innerHTML = `
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      Enquiry Sent! We'll call you soon.
+    `;
+    btn.style.background = 'linear-gradient(135deg, #059669 0%, #10b981 100%)';
+    btn.disabled = true;
+  }
+
+  // Tier card selection
+  document.querySelectorAll('.tier-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+    });
+  });
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(6,14,26,0.97)';
+    } else {
+      nav.style.background = 'rgba(10,22,40,0.92)';
+    }
+  });
+
+  // Mouse parallax on hero
+  const heroSection = document.querySelector('.hero');
+  const heroImg = document.querySelector('.hero-visual img');
+  if (heroImg) {
+    heroSection.addEventListener('mousemove', (e) => {
+      const xAxis = (window.innerWidth / 2 - e.pageX) / 40;
+      const yAxis = (window.innerHeight / 2 - e.pageY) / 40;
+      heroImg.style.transform = `perspective(1000px) rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+      heroImg.style.transition = 'transform 0.1s ease-out';
+    });
+    heroSection.addEventListener('mouseleave', () => {
+      heroImg.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+      heroImg.style.transition = 'transform 0.5s ease-out';
+    });
+  }
+
+  // Particle canvas background
+  (function() {
+    const canvas = document.getElementById('particleCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    const particles = [];
+    const PARTICLE_COUNT = 60;
+
+    function resize() {
+      width = canvas.width = canvas.offsetWidth;
+      height = canvas.height = canvas.offsetHeight;
+    }
+
+    function createParticle() {
+      const colors = [
+        'rgba(0,196,154,0.4)',
+        'rgba(0,196,154,0.25)',
+        'rgba(37,99,235,0.35)',
+        'rgba(37,99,235,0.2)',
+        'rgba(0,196,154,0.15)',
+        'rgba(37,99,235,0.15)'
+      ];
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.5 + 0.5,
+        dx: (Math.random() - 0.5) * 0.4,
+        dy: (Math.random() - 0.5) * 0.3,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      };
+    }
+
+    function init() {
+      resize();
+      particles.length = 0;
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push(createParticle());
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => {
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0) p.x = width;
+        if (p.x > width) p.x = 0;
+        if (p.y < 0) p.y = height;
+        if (p.y > height) p.y = 0;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resize);
+    init();
+    animate();
+  })();
+
+  // ======= 3D GLOW ENERGY LINES (Scroll-reactive) =======
+  (function() {
+    const c = document.getElementById('glowLinesCanvas');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    let W, H, scrollY = 0, lines = [];
+
+    function resize() {
+      W = c.width = document.documentElement.clientWidth;
+      H = c.height = document.documentElement.clientHeight;
+    }
+
+    // Each line is a flowing sine-wave ribbon
+    function createLines() {
+      lines = [];
+      const count = 6;
+      for (let i = 0; i < count; i++) {
+        lines.push({
+          yBase: H * (0.15 + (i / count) * 0.7),
+          amplitude: 30 + Math.random() * 60,
+          frequency: 0.002 + Math.random() * 0.003,
+          speed: 0.3 + Math.random() * 0.5,
+          phase: Math.random() * Math.PI * 2,
+          lineWidth: 1 + Math.random() * 1.5,
+          color1: i % 2 === 0 ? [0, 196, 154] : [37, 99, 235],  // teal or blue
+          opacity: 0.12 + Math.random() * 0.15
+        });
+      }
+    }
+
+    let frame = 0;
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      frame++;
+
+      // Scroll offset makes lines shift vertically
+      const scrollOffset = scrollY * 0.3;
+
+      lines.forEach((line, idx) => {
+        ctx.beginPath();
+        const col = line.color1;
+
+        // Create gradient along the line
+        const grad = ctx.createLinearGradient(0, 0, W, 0);
+        grad.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+        grad.addColorStop(0.2, `rgba(${col[0]},${col[1]},${col[2]},${line.opacity})`);
+        grad.addColorStop(0.5, `rgba(${col[0]},${col[1]},${col[2]},${line.opacity * 1.8})`);
+        grad.addColorStop(0.8, `rgba(${col[0]},${col[1]},${col[2]},${line.opacity})`);
+        grad.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = line.lineWidth;
+        ctx.shadowColor = `rgba(${col[0]},${col[1]},${col[2]},0.6)`;
+        ctx.shadowBlur = 20;
+
+        const timeOffset = frame * line.speed * 0.01 + line.phase;
+
+        for (let x = 0; x <= W; x += 3) {
+          const y = line.yBase
+            + Math.sin(x * line.frequency + timeOffset) * line.amplitude
+            + Math.sin(x * line.frequency * 2.5 + timeOffset * 1.3) * (line.amplitude * 0.3)
+            - scrollOffset * (0.5 + idx * 0.15);  // parallax per line
+
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Draw bright glow dots at peaks
+        ctx.shadowBlur = 0;
+        const dotSpacing = 200 + idx * 40;
+        for (let x = dotSpacing / 2; x < W; x += dotSpacing) {
+          const y = line.yBase
+            + Math.sin(x * line.frequency + timeOffset) * line.amplitude
+            + Math.sin(x * line.frequency * 2.5 + timeOffset * 1.3) * (line.amplitude * 0.3)
+            - scrollOffset * (0.5 + idx * 0.15);
+
+          // Bright core dot
+          ctx.beginPath();
+          ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},0.9)`;
+          ctx.fill();
+
+          // Outer glow
+          ctx.beginPath();
+          ctx.arc(x, y, 8, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},0.15)`;
+          ctx.fill();
+        }
+      });
+
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('scroll', () => { scrollY = window.pageYOffset; });
+    window.addEventListener('resize', () => { resize(); createLines(); });
+    resize();
+    createLines();
+    draw();
+  })();
+
+  // ======= CUSTOM GLOW CURSOR & WAVES =======
+  (function() {
+    const dot = document.getElementById('cursorDot');
+    const glow = document.getElementById('cursorGlow');
+    const pulse = document.getElementById('cursorPulse');
+    if (!dot || !glow || !pulse) return;
+    
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let glowX = mouseX;
+    let glowY = mouseY;
+    let isHovering = false;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      dot.style.left = mouseX + 'px';
+      dot.style.top = mouseY + 'px';
+      pulse.style.left = mouseX + 'px';
+      pulse.style.top = mouseY + 'px';
+    });
+
+    function animateGlow() {
+      glowX += (mouseX - glowX) * 0.25;
+      glowY += (mouseY - glowY) * 0.25;
+      glow.style.left = glowX + 'px';
+      glow.style.top = glowY + 'px';
+      requestAnimationFrame(animateGlow);
+    }
+    animateGlow();
+
+    window.addEventListener('mousedown', (e) => {
+      const wave = document.createElement('div');
+      wave.classList.add('cursor-wave');
+      wave.style.left = e.clientX + 'px';
+      wave.style.top = e.clientY + 'px';
+      if (isHovering) wave.style.borderColor = 'var(--blue)';
+      document.body.appendChild(wave);
+      setTimeout(() => wave.remove(), 600);
+    });
+
+    // Make interactive elements trigger hover effect
+    const interactables = document.querySelectorAll('a, button, input, textarea, .product-card, .filter-btn');
+    interactables.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        isHovering = true;
+        dot.style.width = '10px';
+        dot.style.height = '10px';
+        dot.style.background = 'var(--blue)';
+        dot.style.boxShadow = '0 0 10px var(--blue), 0 0 20px var(--blue)';
+        glow.style.width = '56px';
+        glow.style.height = '56px';
+        glow.style.borderColor = 'rgba(37, 99, 235, 0.5)';
+        glow.style.backgroundColor = 'rgba(37, 99, 235, 0.05)';
+      });
+      el.addEventListener('mouseleave', () => {
+        isHovering = false;
+        dot.style.width = '6px';
+        dot.style.height = '6px';
+        dot.style.background = 'var(--teal)';
+        dot.style.boxShadow = '0 0 10px var(--teal), 0 0 20px var(--teal)';
+        glow.style.width = '36px';
+        glow.style.height = '36px';
+        glow.style.borderColor = 'rgba(0, 196, 154, 0.4)';
+        glow.style.backgroundColor = 'transparent';
+      });
+    });
+  })();
+
+  // ======= CHATBOT LOGIC =======
+  (function() {
+    const chatbotBtn = document.getElementById('chatbotBtn');
+    const chatbotWindow = document.getElementById('chatbotWindow');
+    const chatbotClose = document.getElementById('chatbotClose');
+    const chatbotBody = document.getElementById('chatbotBody');
+    const chatbotInput = document.getElementById('chatbotInput');
+    const chatbotSendBtn = document.getElementById('chatbotSendBtn');
+    const chatbotQuickReplies = document.getElementById('chatbotQuickReplies');
+
+    if(!chatbotBtn || !chatbotWindow) return;
+
+    const faqs = [
+      // AC Chargers
+      { keywords: ['ac charger', 'ac', 'home charger', 'slow charger'], answer: 'AC chargers are ideal for home and office use. We offer 7.2kW, 11kW, and 22kW AC chargers with CCS2 connectors. They charge 4-wheeler EVs overnight or during office hours.' },
+      { keywords: ['7.2 kw', '7.2kw'], answer: '7.2kW AC charger: Single phase, CCS2 connector, ideal for home use. Charges a typical EV in 8-10 hours (depending on battery size).' },
+      { keywords: ['11 kw', '11kw'], answer: '11kW AC charger: 3 phase, CCS2 connector, perfect for office and commercial parking. Charges faster than 7.2kW, typically 5-7 hours for full charge.' },
+      { keywords: ['22 kw', '22kw'], answer: '22kW AC charger: 3 phase, CCS2 connector, fastest AC charging. Perfect for high-end homes or workplaces. Charges a typical EV in 3-4 hours.' },
+      // DC Chargers
+      { keywords: ['dc charger', 'dc', 'fast charger', 'kite', 'commercial'], answer: 'DC chargers (KITE series) are for commercial and public charging. KITE 240 (400A) and KITE 360 (600A) support 30-120kW per gun. Perfect for fleet operators and charging stations.' },
+      { keywords: ['kite 240', 'kite240'], answer: 'KITE 240: Max input 400A, output 30-120kW per gun, supports 4-8 guns, 7" TFT touch display, IP54, OCPP 1.6, RFID enabled. Weight ~500kg. Perfect for medium-sized charging stations.' },
+      { keywords: ['kite 360', 'kite360'], answer: 'KITE 360: Max input 600A, output 30-120kW per gun, supports 4-12 guns, 7" TFT touch display, IP54, OCPP 1.6, RFID enabled. Weight ~600kg. Ideal for high-traffic charging hubs.' },
+      { keywords: ['kite 240 vs 360', 'difference between kite 240 and 360', 'kite comparison'], answer: 'KITE 240 supports 400A input and 4-8 guns (500kg). KITE 360 supports 600A input and 4-12 guns (600kg). Both offer 30-120kW per gun. KITE 360 is better for high-traffic locations.' },
+      // Pricing
+      { keywords: ['price', 'cost', 'how much', 'pricing', 'rates', 'expensive'], answer: 'Our AC chargers range from ₹25,000 to ₹1,50,000 (7.2kW to 22kW). KITE series DC chargers start from ₹3.5 Lakhs (custom pricing based on configuration). For exact pricing, please call 9111323232 or fill the partner form.' },
+      { keywords: ['kite 240 price', 'kite 360 price'], answer: 'KITE 240 price ranges from ₹3.5 Lakhs to ₹6 Lakhs. KITE 360 price ranges from ₹5 Lakhs to ₹9 Lakhs. Final pricing depends on number of guns and customizations. Call 9111323232 for exact quote.' },
+      // Installation
+      { keywords: ['installation', 'install', 'setup', 'how to install'], answer: 'We provide end-to-end installation support. AC chargers require a 3-phase connection (for 11/22kW) and proper earthing. DC chargers require 3-phase 400-415V supply with 3P+N+PE. Our team will visit your site, install, and test the charger.' },
+      { keywords: ['installation cost', 'installation charges'], answer: 'AC charger installation starts from ₹5,000 to ₹15,000 depending on site conditions. DC charger installation starts from ₹25,000 to ₹50,000. Free installation for orders above ₹2 Lakhs.' },
+      // Compatibility
+      { keywords: ['compatible', 'which cars', 'supported cars', 'vehicle compatibility', 'tata', 'mahindra', 'mg', 'hyundai', 'kia'], answer: 'All 4-wheeler EVs in India with CCS2 port are compatible: Tata Nexon EV, Tata Tigor EV, Mahindra XUV400, MG ZS EV, MG Comet, Hyundai Kona, Hyundai Ioniq, Kia EV6, and all imported EVs with CCS2.' },
+      { keywords: ['tesla', 'tesla compatible'], answer: 'Tesla models in India (Model 3, Model Y) use CCS2 connector now. They are fully compatible with our chargers.' },
+      // Warranty & Service
+      { keywords: ['warranty', 'guarantee', 'service'], answer: 'All WeCharge EV chargers come with 3 years warranty. AC chargers: 3 years. DC chargers (KITE series): 3 years. Extended warranty available for 5 years at additional cost.' },
+      { keywords: ['service', 'repair', 'maintenance', 'servicing', 'amc'], answer: 'We provide annual maintenance contracts (AMC) starting from ₹5,000/year for AC chargers and ₹15,000/year for DC chargers. On-site service within 48 hours in major cities.' },
+      // Smart Features
+      { keywords: ['smart', 'wifi', 'app', 'mobile app', 'connectivity'], answer: 'All chargers support: WiFi, 3G, 4G connectivity, OCPP 1.6 protocol, RFID card access, 7" TFT touch display, PLC communication (ISO 15118), and MID certified metering.' },
+      { keywords: ['ocpp', 'ocpp 1.6'], answer: 'Our chargers support OCPP 1.6 (Open Charge Point Protocol). This allows integration with any backend system including Statiq, ChargePoint, etc.' },
+      { keywords: ['rfid', 'rfid card', 'access control'], answer: 'All KITE series chargers come with RFID enabled. You can issue RFID cards to users for controlled access and billing.' },
+      // Safety
+      { keywords: ['safety', 'protection', 'safe', 'fire', 'shock'], answer: 'Our chargers have multiple safety features: Over current protection, Under/Over voltage protection, Residual current protection, Surge protection, Short circuit protection, Over temperature protection, Ground fault protection, Insulation monitoring, Leakage current (<30mA AC, <6mA DC).' },
+      { keywords: ['ip rating', 'ip54', 'waterproof', 'weatherproof', 'rain'], answer: 'IP54 rating means protection against dust and water splashes. Suitable for outdoor installation. Chargers can operate in -10°C to 55°C and 5-95% humidity (non-condensing).' },
+      // Payment
+      { keywords: ['payment', 'emi', 'loan', 'finance', 'pay'], answer: 'We accept: UPI, Net Banking, Credit Card, Debit Card. EMI options available for 3-18 months through major banks. Contact 9111323232 for EMI calculation.' },
+      { keywords: ['gst', 'gst invoice', 'billing', 'invoice'], answer: 'We provide GST invoices for all purchases. Our GST is registered. AC chargers: 18% GST. DC chargers: 18% GST. Installation services: 18% GST.' },
+      // Delivery
+      { keywords: ['delivery', 'shipping', 'delivery time', 'when'], answer: 'AC chargers: 2-3 days (in stock), 7-10 days (custom). DC chargers (KITE series): 15-30 days depending on configuration. Pan-India delivery available. Free shipping on orders above ₹50,000.' },
+      // Partnership
+      { keywords: ['partner', 'dealer', 'franchise', 'business opportunity', 'invest'], answer: 'We offer partnership opportunities: Investment range ₹0-50 Lakhs to ₹5 Crore+. Benefits: High ROI, end-to-end support, training, marketing support. Fill the "Partner With Us" form on our website.' },
+      { keywords: ['roi', 'return on investment'], answer: 'Average ROI for AC chargers: 18-24 months. DC chargers: 24-36 months. High-traffic locations can see ROI in 12-18 months. Exact ROI depends on location, usage, and electricity rates.' },
+      // Technical Specs
+      { keywords: ['input voltage', 'voltage', 'phase', 'power requirement'], answer: 'AC chargers: 220-240V single phase (7.2kW) or 400-415V 3-phase (11/22kW). DC chargers: 3 phase 400-415V AC (+6%/-10%) with 3P+N+PE.' },
+      { keywords: ['output voltage', 'dc output', 'charging voltage'], answer: 'DC output voltage: 300V to 1000V. Suitable for all EV battery architectures including 400V and 800V systems.' },
+      { keywords: ['efficiency', 'energy efficiency'], answer: 'Our chargers have >95% efficiency. Output regulation accuracy: ±0.5%. Output stabilized current: ±1A. This means minimum energy loss during charging.' },
+      { keywords: ['display', 'screen', 'tft', 'touch screen'], answer: 'All chargers feature 7" TFT LCD with touch screen. Shows charging status, power output, session time, and user notifications. Multicolor LED indication for charging status.' },
+      { keywords: ['weight', 'dimensions', 'size'], answer: 'KITE 240: ~500kg, 2000mm x 1300mm x 850mm. KITE 360: ~600kg, 2050mm x 1400mm x 850mm. AC chargers: ~20-50kg depending on model.' },
+      { keywords: ['cooling', 'forced air'], answer: 'Both KITE series use forced air cooling system. Ensures optimal performance even in high ambient temperatures (up to 55°C).' },
+      // Government
+      { keywords: ['government subsidy', 'subsidy', 'fame', 'fame 2', 'sarkar'], answer: 'FAME 2 subsidy is available for EV chargers through authorized OEMs. We help you claim subsidies. Contact 9111323232 for eligibility and documentation.' },
+      { keywords: ['certification', 'certified', 'iso', 'iec', 'standards'], answer: 'Our chargers comply with: IEC61851, ISO 15118, CCS2 standard. IP54 certified. MID certified metering. OCPP 1.6 certified.' },
+      // Troubleshooting
+      { keywords: ['error', 'not working', 'problem', 'issue', 'troubleshoot', 'fix'], answer: 'Common issues: 1) No power: Check main supply and earthing. 2) Communication error: Check WiFi/GSM signal. 3) Over temperature: Check cooling system. Contact 9111323232 for immediate support.' },
+      { keywords: ['reset', 'restart'], answer: 'To reset the charger: 1) Turn off main power. 2) Wait 30 seconds. 3) Turn on power. 4) Charger will reboot automatically. If issue persists, call 9111323232.' },
+      // Legal
+      { keywords: ['terms', 'conditions', 'privacy policy', 'legal'], answer: 'Full terms and conditions available at wechargeev.com/terms. Privacy policy at wechargeev.com/privacy. For legal queries, email legal@wechargeev.com.' },
+      // Quick Questions
+      { keywords: ['hello', 'hi', 'hey', 'namaste', 'greetings'], answer: 'Hello! 👋 How can I help you today? Ask me about AC/DC chargers, KITE series, pricing, installation, partnership, or any EV charging question.' },
+      { keywords: ['thank you', 'thanks', 'thankyou'], answer: 'You\'re welcome! 😊 Happy to help. If you have more questions, just ask. Or call 9111323232 for immediate assistance.' },
+      { keywords: ['who are you', 'what is wecharge ev', 'about you'], answer: 'I\'m WeCharge EV Assistant, your AI helper for EV charging solutions. We are an authorized dealer of goEgo chargers (One Energy For India Pvt Ltd). We provide AC and DC chargers for 4-wheeler EVs across India.' },
+      { keywords: ['contact', 'phone', 'call', 'number', 'reach'], answer: '📞 Phone: 9111323232 | 💬 WhatsApp: 9111323232 | 📧 Email: info@wechargeev.com | 🌐 Website: wechargeev.com' },
+      { keywords: ['address', 'location', 'office', 'where'], answer: 'Our office address: One Energy For India Pvt Ltd, India. Call 9111323232 for exact directions.' }
+    ];
+
+    const quickRepliesData = [
+      'What chargers do you have?',
+      'KITE 240 vs 360',
+      'What is the price?',
+      'How to install?',
+      'Partner with us',
+      'Contact number'
+    ];
+
+    function openChatbot() { chatbotWindow.classList.add('active'); }
+    function closeChatbot() { chatbotWindow.classList.remove('active'); }
+
+    function addMessage(text, isUser = false) {
+      const msg = document.createElement('div');
+      msg.className = 'chatbot-msg' + (isUser ? ' user' : '');
+      msg.textContent = text;
+      chatbotBody.appendChild(msg);
+      chatbotBody.scrollTop = chatbotBody.scrollHeight;
+    }
+
+    function showTypingIndicator() {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'typing-indicator';
+      wrapper.id = 'typingIndicator';
+      wrapper.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+      chatbotBody.appendChild(wrapper);
+      chatbotBody.scrollTop = chatbotBody.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      const indicator = document.getElementById('typingIndicator');
+      if (indicator) indicator.remove();
+    }
+
+    function findAnswer(query) {
+      const lowerQuery = query.toLowerCase();
+      for (const faq of faqs) {
+        if (faq.keywords.some(keyword => lowerQuery.includes(keyword))) {
+          return faq.answer;
+        }
+      }
+      return null;
+    }
+
+    function handleSend(text) {
+      const inputVal = text || chatbotInput.value.trim();
+      if (!inputVal) return;
+      if (!text) chatbotInput.value = '';
+
+      addMessage(inputVal, true);
+      showTypingIndicator();
+
+      setTimeout(() => {
+        removeTypingIndicator();
+        const answer = findAnswer(inputVal);
+        if (answer) {
+          addMessage(answer);
+        } else {
+          addMessage("🤔 I couldn't find an exact answer. Please call or WhatsApp us at 9111323232 for immediate help!");
+        }
+      }, 1000 + Math.random() * 500);
+    }
+
+    chatbotSendBtn.addEventListener('click', () => handleSend());
+    chatbotInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') handleSend();
+    });
+
+    chatbotBtn.addEventListener('click', openChatbot);
+    chatbotClose.addEventListener('click', closeChatbot);
+
+    // Initialize Quick Replies
+    quickRepliesData.forEach(reply => {
+      const btn = document.createElement('button');
+      btn.className = 'chatbot-qr-btn';
+      btn.textContent = reply;
+      btn.onclick = () => handleSend(reply);
+      chatbotQuickReplies.appendChild(btn);
+    });
+
+    // Auto-open and send welcome message on load
+    setTimeout(() => {
+      openChatbot();
+      addMessage("👋 Hello! I'm WeCharge EV Assistant. Ask me anything about EV charging, AC/DC chargers, KITE series, pricing, installation, or partnership.");
+    }, 1500);
+  })();
+</script>
+</body>
+</html>

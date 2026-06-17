@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EV Charging Station Franchise Business in India — WeCharge EV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #00C49A;
+    --teal-dark: #00A07D;
+    --teal-light: #E0FBF5;
+    --blue: #2563EB;
+    --blue-dark: #1D4ED8;
+    --blue-glow: rgba(37, 99, 235, 0.4);
+    --navy: #0A1628;
+    --navy-mid: #0F2040;
+    --navy-light: #162850;
+    --white: #FFFFFF;
+    --off-white: #F8FAFC;
+    --gray-100: #F1F5F9;
+    --gray-200: #E2E8F0;
+    --gray-400: #94A3B8;
+    --gray-600: #475569;
+    --gray-800: #1E293B;
+    --gradient-brand: linear-gradient(135deg, #00C49A 0%, #2563EB 100%);
+    --gradient-dark: linear-gradient(180deg, #0A1628 0%, #0F2040 100%);
+    --font-display: 'Rajdhani', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-accent: 'Space Grotesk', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+  }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.6;
+    cursor: none !important;
+  }
+
+  a, button, input, textarea, select, .glass-card, .tab-btn, .option-card, .faq-question {
+    cursor: none !important;
+  }
+
+  /* ========== AMBIENT BACKGROUND EFFECTS ========== */
+  #particleCanvas {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+  #glowLinesCanvas {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .ambient-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    overflow: hidden;
+    z-index: -2;
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.35;
+    z-index: -2;
+  }
+  .glow-teal {
+    top: 15%; right: 10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0, 196, 154, 0.35) 0%, transparent 70%);
+  }
+  .glow-blue {
+    bottom: 15%; left: 10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.3) 0%, transparent 70%);
+  }
+
+  /* ========== NAV ========== */
+  nav {
+    position: fixed;
+    top: 24px;
+    left: 5%; right: 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    z-index: 1000;
+    padding: 0 16px 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #1c2136;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .nav-wrapper { display: flex; flex: 1; justify-content: flex-end; }
+  .mobile-menu-btn { display: none; background: none; border: none; color: white; cursor: pointer; margin-left: auto; }
+
+  .nav-center {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .nav-center a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+
+  .nav-center a:hover { color: var(--teal); }
+  .nav-center a svg { width: 12px; height: 12px; opacity: 0.8; }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .btn-shop {
+    background: white;
+    color: #111;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .btn-shop:hover { background: #f0f0f0; }
+
+  .btn-shop-tag {
+    background: var(--blue);
+    color: white;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 5px;
+    border-radius: 4px;
+    position: absolute;
+    top: -6px;
+    right: -8px;
+  }
+
+  .btn-find {
+    background: var(--gradient-brand);
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .btn-find:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-find svg { width: 14px; height: 14px; }
+
+  @media (max-width: 900px) {
+    nav { top: 0; left: 0; right: 0; width: 100% !important; padding: 10px 16px; height: 60px; margin: 0; border-radius: 0; border-left: none; border-right: none; border-top: none; box-sizing: border-box; }
+    .nav-logo img { height: 28px !important; max-width: 60vw; object-fit: contain; }
+    .mobile-menu-btn { display: block; }
+    .nav-wrapper {
+      display: none; position: absolute; top: 100%; left: 0; right: 0; width: 100%;
+      background: rgba(28, 33, 54, 0.98); padding: 20px; flex-direction: column; gap: 20px;
+      border-radius: 0 0 8px 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.4); border: none; border-bottom: 1px solid rgba(255,255,255,0.05);
+      z-index: 9999; box-sizing: border-box;
+    }
+    .nav-wrapper.active { display: flex; }
+    .nav-center { position: static; transform: none; flex-direction: column; gap: 16px; align-items: flex-start; width: 100%; }
+    .nav-right { flex-direction: column; align-items: stretch; gap: 16px; width: 100%; }
+    .cursor-dot, .cursor-glow, .cursor-pulse { display: none !important; }
+    body, a, button, input, textarea, select, .glass-card, .tab-btn, .option-card, .faq-question { cursor: auto !important; }
+  }
+
+  /* ========== CUSTOM CURSOR ========== */
+  .cursor-dot {
+    position: fixed; top: 0; left: 0;
+    width: 6px; height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 100000;
+    box-shadow: 0 0 10px var(--teal), 0 0 20px var(--teal);
+    transition: width 0.2s, height 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+  .cursor-glow {
+    position: fixed; top: 0; left: 0;
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(0, 196, 154, 0.4);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 99999;
+    box-shadow: 0 0 15px rgba(0, 196, 154, 0.2);
+    transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
+  }
+  .cursor-pulse {
+    position: fixed; top: 0; left: 0;
+    width: 6px; height: 6px;
+    background: transparent;
+    border: 2px solid rgba(255, 215, 0, 0.8);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 99997;
+    animation: continuousPulse 1.5s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  @keyframes continuousPulse {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; border-width: 2px; }
+    100% { transform: translate(-50%, -50%) scale(8); opacity: 0; border-width: 0.5px; }
+  }
+  .cursor-wave {
+    position: fixed; top: 0; left: 0;
+    width: 36px; height: 36px;
+    border: 2px solid var(--teal);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: none;
+    z-index: 99998;
+    opacity: 1;
+    animation: cursorWaveAnim 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes cursorWaveAnim {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+    100% { transform: translate(-50%, -50%) scale(3.5); opacity: 0; }
+  }
+  @media (max-width: 900px) {
+    .cursor-dot, .cursor-glow, .cursor-pulse { display: none; }
+  }
+
+  /* ========== HERO ========== */
+  .hero-section {
+    padding: 180px 5% 70px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(rgba(10, 22, 40, 0.25) 0%, rgba(6, 11, 20, 0.85) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(0, 196, 154, 0.1);
+    border: 1px solid rgba(0, 196, 154, 0.25);
+    border-radius: 100px;
+    color: var(--teal);
+    font-family: var(--font-accent);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .badge-pulse {
+    width: 8px; height: 8px;
+    background: var(--teal);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--teal);
+    animation: pulse 2s infinite;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 6.5vw, 68px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+  .text-gradient {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: var(--gray-400);
+    max-width: 800px;
+    margin: 0 auto 32px;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+  .btn-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gradient-brand);
+    color: white;
+    padding: 16px 36px;
+    border-radius: 12px;
+    font-family: var(--font-accent);
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 10px 30px rgba(0, 196, 154, 0.3);
+    border: none;
+  }
+  .btn-hero:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(0, 196, 154, 0.5);
+  }
+  .btn-hero svg { width: 18px; height: 18px; transition: transform 0.3s; }
+  .btn-hero:hover svg { transform: translateX(5px); }
+
+  /* ========== FOCO MODEL ========== */
+  .foco-section {
+    padding: 100px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-tag {
+    color: var(--teal);
+    font-family: var(--font-accent);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4.5vw, 48px);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .section-desc {
+    color: var(--gray-400);
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 60px;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .foco-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  @media (max-width: 900px) {
+    .foco-grid { grid-template-columns: 1fr; }
+  }
+  .glass-card {
+    background: rgba(15, 32, 64, 0.3);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+  }
+  .glass-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 2px;
+    background: var(--gradient-brand);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  .glass-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 196, 154, 0.2);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  }
+  .glass-card:hover::after { transform: scaleX(1); }
+
+  .card-header-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .card-icon-box {
+    width: 52px; height: 52px;
+    background: rgba(0, 196, 154, 0.08);
+    border: 1px solid rgba(0, 196, 154, 0.2);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--teal);
+    transition: all 0.3s;
+  }
+  .glass-card:hover .card-icon-box {
+    transform: scale(1.08) rotate(5deg);
+    background: var(--gradient-brand);
+    color: white;
+    border-color: transparent;
+  }
+  .card-icon-box svg { width: 26px; height: 26px; }
+  .glass-card h3 { font-family: var(--font-display); font-size: 26px; font-weight: 600; }
+  .divider { height: 1px; background: rgba(255,255,255,0.08); margin: 24px 0; }
+  
+  .bullets-list { display: flex; flex-direction: column; gap: 16px; }
+  .bullet-item { display: flex; align-items: flex-start; gap: 12px; }
+  .bullet-icon {
+    margin-top: 4px;
+    width: 18px; height: 18px;
+    color: var(--teal);
+    flex-shrink: 0;
+  }
+  .bullet-text { font-size: 15px; color: var(--gray-400); line-height: 1.5; }
+
+  /* ========== CALCULATOR SECTION ========== */
+  .calc-section {
+    padding: 100px 5%;
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .calc-container { max-width: 1200px; margin: 0 auto; }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+    align-items: start;
+    margin-top: 50px;
+  }
+  @media (max-width: 990px) {
+    .calc-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  .calc-left {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  .options-title {
+    font-family: var(--font-accent);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gray-400);
+    margin-bottom: 12px;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 480px) {
+    .options-grid { grid-template-columns: 1fr; }
+  }
+  .option-card {
+    background: rgba(10, 22, 40, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: left;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .option-card:hover {
+    border-color: rgba(0, 196, 154, 0.3);
+    background: rgba(10, 22, 40, 0.9);
+  }
+  .option-card.active {
+    border-color: var(--teal);
+    background: rgba(0, 196, 154, 0.05);
+    box-shadow: 0 0 20px rgba(0, 196, 154, 0.15);
+  }
+  .option-card h4 { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .option-card p { font-size: 13px; color: var(--gray-400); }
+  .option-badge {
+    position: absolute; top: 12px; right: 12px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: transparent;
+    transition: background-color 0.3s;
+  }
+  .option-card.active .option-badge { background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+
+  .spec-box {
+    background: rgba(6, 11, 20, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+  }
+  .spec-item-calc { display: flex; flex-direction: column; gap: 4px; }
+  .spec-label-calc { font-size: 11px; color: var(--gray-600); text-transform: uppercase; letter-spacing: 0.5px; }
+  .spec-val-calc { font-family: var(--font-accent); font-size: 16px; font-weight: 600; color: white; }
+
+  /* Right column: Results Grid */
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 550px) {
+    .results-grid { grid-template-columns: 1fr; }
+  }
+  .result-card {
+    background: rgba(15, 32, 64, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 28px;
+    transition: border-color 0.3s;
+    position: relative;
+  }
+  .result-card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; border-radius: 20px 0 0 20px;
+  }
+  .result-card.cost::before { background: var(--teal); }
+  .result-card.loan::before { background: var(--blue); }
+  .result-card.equity::before { background: #EAB308; } /* Yellow */
+  .result-card.roi::before { background: #A855F7; } /* Purple */
+  
+  .result-label { font-size: 13px; color: var(--gray-400); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .result-val { font-family: var(--font-display); font-size: 36px; font-weight: 700; color: white; line-height: 1.1; margin-bottom: 4px; }
+  .result-sub { font-size: 12px; color: var(--gray-600); }
+
+  /* Investment Table Section */
+  .table-section {
+    margin-top: 50px;
+    background: rgba(10, 22, 40, 0.4);
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 20px;
+    padding: 32px;
+    overflow-x: auto;
+  }
+  .table-title { font-family: var(--font-display); font-size: 24px; font-weight: 600; margin-bottom: 24px; }
+  table { width: 100%; border-collapse: collapse; min-width: 500px; }
+  th, td { text-align: left; padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  th { font-family: var(--font-accent); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--gray-600); }
+  td { font-size: 15px; font-weight: 500; }
+  .td-year { font-family: var(--font-accent); color: white; }
+  .td-roi { color: var(--teal); font-weight: 600; }
+  .td-roe { color: var(--blue); font-weight: 600; }
+
+  /* ========== HOW IT WORKS ========== */
+  .works-section {
+    padding: 100px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 50px;
+  }
+  @media (max-width: 1024px) {
+    .works-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+  }
+  @media (max-width: 580px) {
+    .works-grid { grid-template-columns: 1fr; }
+  }
+  .work-card {
+    background: rgba(15, 32, 64, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .work-card:hover {
+    background: rgba(15, 32, 64, 0.45);
+    border-color: rgba(0, 196, 154, 0.2);
+    transform: translateY(-4px);
+  }
+  .work-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .work-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: rgba(37, 99, 235, 0.08);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blue);
+  }
+  .work-card:hover .work-icon { background: var(--blue); color: white; }
+  .work-icon svg { width: 20px; height: 20px; }
+  .work-step {
+    font-family: var(--font-accent);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .work-card h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; margin-bottom: 12px; }
+  .work-card p { font-size: 14px; color: var(--gray-400); line-height: 1.6; }
+
+  /* ========== ELIGIBILITY ========== */
+  .eligible-section {
+    padding: 100px 5%;
+    background: rgba(10, 22, 40, 0.3);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .eligible-container { max-width: 1200px; margin: 0 auto; }
+  .eligible-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 50px;
+  }
+  .eligible-card {
+    background: rgba(15, 32, 64, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .eligible-card:hover {
+    background: rgba(15, 32, 64, 0.45);
+    border-color: rgba(37, 99, 235, 0.2);
+    transform: translateY(-3px);
+  }
+  .eligible-icon {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: rgba(0, 196, 154, 0.08);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--teal);
+    margin: 0 auto 16px;
+    transition: transform 0.3s;
+  }
+  .eligible-card:hover .eligible-icon {
+    transform: scale(1.1) rotate(5deg);
+    background: var(--teal);
+    color: white;
+  }
+  .eligible-icon svg { width: 20px; height: 20px; }
+  .eligible-card h4 { font-family: var(--font-accent); font-size: 16px; font-weight: 600; color: white; }
+
+  /* ========== FORM SECTION ========== */
+  .form-section {
+    padding: 100px 5%;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .form-card {
+    background: rgba(15, 32, 64, 0.45);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 24px;
+    padding: 48px;
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+  }
+  @media (max-width: 640px) {
+    .form-card { padding: 24px; }
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+  }
+  .form-group {
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label {
+    font-family: var(--font-accent);
+    font-size: 12px;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    background: rgba(6, 11, 20, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 16px;
+    border-radius: 12px;
+    color: white;
+    font-family: var(--font-body);
+    font-size: 15px;
+    transition: all 0.3s;
+    width: 100%;
+  }
+  .form-group select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 14px;
+  }
+  .form-group select option {
+    background: var(--navy-mid);
+    color: white;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--teal);
+    background: rgba(0, 196, 154, 0.02);
+    box-shadow: 0 0 15px rgba(0, 196, 154, 0.1), 0 0 0 1px var(--teal);
+  }
+  .form-submit {
+    background: var(--gradient-brand);
+    color: white;
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    font-family: var(--font-accent);
+    font-weight: 600;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+    margin-top: 8px;
+  }
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0, 196, 154, 0.35);
+  }
+  .form-submit svg { transition: transform 0.2s; }
+  .form-submit:hover svg { transform: translateX(4px); }
+
+  /* ========== FOOTER ========== */
+  footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    background: #060b14;
+    padding: 60px 5% 32px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  @media (max-width: 900px) {
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  }
+  @media (max-width: 600px) {
+    .footer-top { grid-template-columns: 1fr; }
+  }
+  .footer-brand p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.7;
+    margin-top: 16px;
+    max-width: 300px;
+  }
+  .cert-row {
+    display: flex; gap: 16px; flex-wrap: wrap; margin-top: 20px;
+  }
+  .cert-badge {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 500;
+  }
+  .cert-badge svg { width: 12px; height: 12px; stroke: var(--teal); }
+
+  .footer-col h5 {
+    font-family: var(--font-accent);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 20px;
+  }
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-col a {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--teal); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .footer-bottom p { font-size: 14px; color: rgba(255,255,255,0.3); }
+  .footer-bottom span { color: var(--teal); }
+  .footer-tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.3px;
+  }
+  @media (max-width: 640px) {
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+
+  /* ========== SCROLL ANIMATIONS ========== */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor Elements -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="cursor-pulse" id="cursorPulse"></div>
+
+<!-- Background Elements -->
+  <div class="ambient-bg">
+    <div class="glow-orb glow-teal"></div>
+    <div class="glow-orb glow-blue"></div>
+  </div>
+<canvas id="particleCanvas"></canvas>
+<canvas id="glowLinesCanvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo"><img src="Logo.jpeg" alt="WeCharge EV" style="height:34px;"></a>
+  
+  <button class="mobile-menu-btn" onclick="document.querySelector('.nav-wrapper').classList.toggle('active')">
+    <svg width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+  </button>
+
+  <div class="nav-wrapper">
+    <div class="nav-center">
+      <a href="index.html#products">Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+      <a href="partner.html">Partner With Us</a>
+      <a href="franchise.html" style="color: var(--teal);">Franchise</a>
+      <a href="index.html#how-it-works">Discover <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+    
+    <div class="nav-right">
+      <a href="index.html#products" class="btn-shop">
+        Shop 
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span class="btn-shop-tag">Offers</span>
+      </a>
+      <a href="#franchise-form" class="btn-find">
+        Find Charger
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<header class="hero-section fade-in">
+  <div class="badge">
+    <span class="badge-pulse"></span>
+    Franchise Opportunity 2026
+  </div>
+  <h1 class="hero-title">START YOUR EV CHARGING<br><span class="text-gradient">FRANCHISE NETWORK</span></h1>
+  <p class="hero-sub">Own India's premium EV charging infrastructure. Invest in our high-yield FOCO model starting from ₹18 Lakhs with high-capacity DC fast charging stations.</p>
+  <a href="#franchise-form" class="btn-hero">
+    Enquire Now
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+  </a>
+</header>
+
+<!-- FOCO DETAILS -->
+<section class="foco-section fade-in">
+  <span class="section-tag">Franchise Model</span>
+  <h2 class="section-title">FOCO (Franchise Owned, Company Operated)</h2>
+  <p class="section-desc">Invest in EV charging stations backed by WeCharge's growing technology ecosystem. Under our FOCO model, you own the premium charging dispensers while WeCharge handles site deployment, technical operations, and customer billing automation.</p>
+  
+  <div class="foco-grid">
+    
+    <!-- Left Card: What Franchisee Does -->
+    <div class="glass-card fade-in">
+      <div class="card-header-row">
+        <div class="card-icon-box">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+        </div>
+        <h3>What You Do (Franchise Owner)</h3>
+      </div>
+      <div class="divider"></div>
+      <div class="bullets-list">
+        <div class="bullet-item">
+          <svg class="bullet-icon" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="bullet-text"><strong>Capital Investment:</strong> Fund the EV charging station hardware setup and power connection.</span>
+        </div>
+        <div class="bullet-item">
+          <svg class="bullet-icon" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="bullet-text"><strong>Site Allocation:</strong> Provide property/parking slots (optional - WeCharge can also help source high-yield sites).</span>
+        </div>
+        <div class="bullet-item">
+          <svg class="bullet-icon" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="bullet-text"><strong>Earn Returns:</strong> Receive high-yield monthly revenue payouts directly from EV sessions.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Card: What Company Supports -->
+    <div class="glass-card fade-in">
+      <div class="card-header-row">
+        <div class="card-icon-box" style="color: var(--blue); border-color: rgba(37,99,235,0.2); background: rgba(37,99,235,0.08);">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>What We Support (WeCharge EV)</h3>
+      </div>
+      <div class="divider"></div>
+      <div class="bullets-list">
+        <div class="bullet-item">
+          <svg class="bullet-icon" style="color: var(--blue);" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="bullet-text"><strong>Uptime Support:</strong> Complete feasibility check, site setup support, and charger technology installation.</span>
+        </div>
+        <div class="bullet-item">
+          <svg class="bullet-icon" style="color: var(--blue);" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="bullet-text"><strong>Network Integration:</strong> Instant listing of your stations on WeCharge EV application &amp; map.</span>
+        </div>
+        <div class="bullet-item">
+          <svg class="bullet-icon" style="color: var(--blue);" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="bullet-text"><strong>CMS Dashboard:</strong> End-to-end CMS management, OTA updates, and 24/7 technical monitoring.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INTERACTIVE CALCULATOR SECTION -->
+<section class="calc-section fade-in" id="calculator">
+  <div class="calc-container">
+    <span class="section-tag">ROI CALCULATOR</span>
+    <h2 class="section-title">Calculate Your EV Franchise Returns</h2>
+    <p class="section-desc" style="margin-bottom: 20px;">Select your charger capacity below to dynamically estimate project costs, equity, loan, and return on investment over the years.</p>
+    
+    <div class="calc-grid">
+      
+      <!-- Calculator Inputs -->
+      <div class="calc-left">
+        <div>
+          <h5 class="options-title">Select Charger Configuration</h5>
+          <div class="options-grid">
+            
+            <!-- Option 1: 60kW -->
+            <div class="option-card active" onclick="updateCalculator('60kw', this)">
+              <span class="option-badge"></span>
+              <h4>60 kW DC</h4>
+              <p>Dual Gun Fast Charger</p>
+            </div>
+
+            <!-- Option 2: 120kW -->
+            <div class="option-card" onclick="updateCalculator('120kw', this)">
+              <span class="option-badge"></span>
+              <h4>120 kW DC</h4>
+              <p>Ultra-Fast Dispenser</p>
+            </div>
+
+            <!-- Option 3: 240kW -->
+            <div class="option-card" onclick="updateCalculator('240kw', this)">
+              <span class="option-badge"></span>
+              <h4>240 kW DC</h4>
+              <p>Highway Charging Hub</p>
+            </div>
+
+            <!-- Option 4: 360kW -->
+            <div class="option-card" onclick="updateCalculator('360kw', this)">
+              <span class="option-badge"></span>
+              <h4>360 kW DC</h4>
+              <p>Hyper-Charging Matrix</p>
+            </div>
+
+          </div>
+        </div>
+        
+        <!-- Spec details -->
+        <div class="spec-box">
+          <div class="spec-item-calc">
+            <span class="spec-label-calc">Interest Rate</span>
+            <span class="spec-val-calc">9% p.a.</span>
+          </div>
+          <div class="spec-item-calc">
+            <span class="spec-label-calc">Loan Term</span>
+            <span class="spec-val-calc">8 Years</span>
+          </div>
+          <div class="spec-item-calc">
+            <span class="spec-label-calc">Loan Funding</span>
+            <span class="spec-val-calc">80% of project</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculator Metrics -->
+      <div class="results-grid">
+        <div class="result-card cost">
+          <div class="result-label">Total Project Cost</div>
+          <div class="result-val" id="val-cost">₹ 18,00,000</div>
+          <div class="result-sub" id="sub-cost">60 kW Charger Station</div>
+        </div>
+        <div class="result-card loan">
+          <div class="result-label">Loan Availed (80%)</div>
+          <div class="result-val" id="val-loan">₹ 14,40,000</div>
+          <div class="result-sub">Bank funded debt</div>
+        </div>
+        <div class="result-card equity">
+          <div class="result-label">Equity Invested (20%)</div>
+          <div class="result-val" id="val-equity">₹ 3,60,000</div>
+          <div class="result-sub">Self-funded investment</div>
+        </div>
+        <div class="result-card roi">
+          <div class="result-label">Year 1 Return</div>
+          <div class="result-val" id="val-roi">28%</div>
+          <div class="result-sub">Return on Equity</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ROI Table Section -->
+    <div class="table-section fade-in">
+      <h3 class="table-title">Annual Performance Forecast</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Return on Investment (ROI)</th>
+            <th>Return on Equity (ROE)</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW THE FRANCHISE WORKS -->
+<section class="works-section fade-in">
+  <span class="section-tag">Deployment Process</span>
+  <h2 class="section-title">How the EV Charging Franchise Works</h2>
+  <p class="section-desc">Get your franchise station online in four simple steps. We handle the technical complexities.</p>
+  
+  <div class="works-grid">
+    
+    <!-- Step 1 -->
+    <div class="work-card fade-in">
+      <div class="work-header">
+        <div class="work-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <span class="work-step">01</span>
+      </div>
+      <h3>Share Interest</h3>
+      <p>Submit your property details or investment criteria via our form. We assess your site's eligibility.</p>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="work-card fade-in">
+      <div class="work-header">
+        <div class="work-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <span class="work-step">02</span>
+      </div>
+      <h3>Site Evaluation</h3>
+      <p>Our experts run grid load accessibility audits, traffic flow reports, and feasibility analysis of the location.</p>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="work-card fade-in">
+      <div class="work-header">
+        <div class="work-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <span class="work-step">03</span>
+      </div>
+      <h3>Deployment</h3>
+      <p>Once grid capacity is green-lit, WeCharge deploys premium hardware dispensers, mounts safety layers, and runs initial dry tests.</p>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="work-card fade-in">
+      <div class="work-header">
+        <div class="work-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <span class="work-step">04</span>
+      </div>
+      <h3>Go Live</h3>
+      <p>Your station goes live on our WeCharge application. EV drivers can instantly locate, charge, and make payments.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHO CAN START AN EV STATION -->
+<section class="eligible-section fade-in">
+  <div class="eligible-container">
+    <span class="section-tag">Target Partners</span>
+    <h2 class="section-title">Who Can Start an EV Charging Station?</h2>
+    <p class="section-desc">Whether you own commercial real estate or seek green investments, this opportunity is ideal for:</p>
+    
+    <div class="eligible-grid">
+      
+      <!-- Card 1 -->
+      <div class="eligible-card fade-in">
+        <div class="eligible-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M3 7V5a2 2 0 012-2h14a2 2 0 012 2v2M5 21V7a2 2 0 012-2h10a2 2 0 012 2v14M9 21v-6a2 2 0 012-2h2a2 2 0 012 2v6"/></svg>
+        </div>
+        <h4>Commercial Property Owners</h4>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="eligible-card fade-in">
+        <div class="eligible-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m-1 4h1m5-12h1m-1 4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        </div>
+        <h4>Malls &amp; Retail Complexes</h4>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="eligible-card fade-in">
+        <div class="eligible-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10v6m4-12v12m12-12v12M2 10h20M2 14h20"/></svg>
+        </div>
+        <h4>Highway Restaurants &amp; Hubs</h4>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="eligible-card fade-in">
+        <div class="eligible-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7h-9M3 17h18M4 7v10M20 7v10M14 7v10M9 7v10M8 21h8"/></svg>
+        </div>
+        <h4>SME &amp; Fleet Parking Spaces</h4>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="eligible-card fade-in">
+        <div class="eligible-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h4>Green Investors &amp; Asset Managers</h4>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY FORM -->
+<section class="form-section fade-in" id="franchise-form">
+  <div class="form-card">
+    <h2 class="form-title" style="text-align: center;">Partner with WeCharge</h2>
+    <p class="form-sub" style="text-align: center; margin-bottom: 40px;">Launch your EV charging station network today. Our investment specialists will reach out to schedule site audit.</p>
+    
+    <form onsubmit="event.preventDefault();">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label>Mobile Number *</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX" required>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" placeholder="name@domain.com" required>
+        </div>
+        <div class="form-group">
+          <label>Investment Range *</label>
+          <select required>
+            <option value="">Select range</option>
+            <option value="15-30">₹18 Lakhs - ₹30 Lakhs</option>
+            <option value="30-50">₹30 Lakhs - ₹50 Lakhs</option>
+            <option value="50-100">₹50 Lakhs - ₹1 Crore</option>
+            <option value="100+">₹1 Crore +</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>State *</label>
+          <input type="text" placeholder="Enter State" required>
+        </div>
+        <div class="form-group">
+          <label>City / Town *</label>
+          <input type="text" placeholder="Enter City/Town" required>
+        </div>
+        <div class="form-group full">
+          <label>Do you own property? *</label>
+          <select required>
+            <option value="">Select option</option>
+            <option value="yes">Yes, I own commercial space/parking slot</option>
+            <option value="leasing">Yes, on long-term lease</option>
+            <option value="no">No, I'm purely looking for capital investment</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Message / Location Details</label>
+          <textarea rows="4" placeholder="Tell us about your proposed site, accessibility, and power availability..."></textarea>
+        </div>
+      </div>
+      
+      <button type="submit" class="form-submit" onclick="submitFranchiseForm(this)">
+        Submit Franchise Inquiry
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo"><img src="Logo.jpeg" alt="WeCharge EV" style="height:40px;"></a>
+      <p>One Energy for India Pvt. Ltd. — Authorized dealer for goEgo EV charging solutions. Building India's clean energy future, one charging station at a time.</p>
+      <div class="cert-row">
+        <div class="cert-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          GST Registered
+        </div>
+        <div class="cert-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          Authorized Dealer
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-col">
+      <h5>Products</h5>
+      <ul>
+        <li><a href="index.html#products">Hawk 7.4 kW</a></li>
+        <li><a href="index.html#products">Hawk Pro 11 kW</a></li>
+        <li><a href="index.html#products">Eagle 7.4 kW</a></li>
+        <li><a href="index.html#products">Falcon 11/22 kW</a></li>
+        <li><a href="index.html#products">KITE 240/360 kW</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="index.html#how-it-works">Home Installation</a></li>
+        <li><a href="index.html#how-it-works">Commercial Setup</a></li>
+        <li><a href="index.html#how-it-works">Charge Park Design</a></li>
+        <li><a href="index.html#how-it-works">AMC &amp; Support</a></li>
+        <li><a href="franchise.html">Franchise</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:+919111323232">+91 91113 23232</a></li>
+        <li><a href="mailto:info@wechargeev.com">info@wechargeev.com</a></li>
+        <li><a href="https://wa.me/919111323232">WhatsApp Us</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    <p>© 2026 One Energy for India Pvt. Ltd. All rights reserved. &nbsp;·&nbsp; <span>WeCharge EV</span> — Clean Energy</p>
+    <p class="footer-tagline">Powered by goEgo · ARAI Certified · Made in India 🇮🇳</p>
+  </div>
+</footer>
+
+<script>
+  // Close mobile menu on link click
+  document.querySelectorAll('.nav-wrapper a').forEach(link => {
+    link.addEventListener('click', () => {
+      const navWrapper = document.querySelector('.nav-wrapper');
+      if (navWrapper) navWrapper.classList.remove('active');
+    });
+  });
+
+  // Force scroll to top on page load
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  window.scrollTo(0, 0);
+
+  // Scroll Fade-in Animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(6,14,26,0.97)';
+    } else {
+      nav.style.background = 'rgba(10,22,40,0.92)';
+    }
+  });
+
+  // Form submit handler
+  function submitFranchiseForm(btn) {
+    const form = btn.closest('form');
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    btn.innerHTML = `
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      Inquiry Submitted!
+    `;
+    btn.style.background = 'linear-gradient(135deg, #059669 0%, #10b981 100%)';
+    btn.disabled = true;
+  }
+
+  // ======= INVESTMENT CALCULATOR DATA LOGIC =======
+  const calcData = {
+    '60kw': {
+      cost: '₹ 18,00,000',
+      loan: '₹ 14,40,000',
+      equity: '₹ 3,60,000',
+      roi: '28%',
+      subCost: '60 kW Dual Gun Fast Charger',
+      table: [
+        { year: 1, roi: '8%', roe: '40%' },
+        { year: 2, roi: '10%', roe: '50%' },
+        { year: 3, roi: '13%', roe: '65%' },
+        { year: 4, roi: '20%', roe: '100%' },
+        { year: 5, roi: '30%', roe: '150%' },
+        { year: 6, roi: '45%', roe: '225%' },
+        { year: 7, roi: '60%', roe: '300%' },
+        { year: 8, roi: '75%', roe: '375%' }
+      ]
+    },
+    '120kw': {
+      cost: '₹ 28,00,000',
+      loan: '₹ 22,40,000',
+      equity: '₹ 5,60,000',
+      roi: '35%',
+      subCost: '120 kW Dual CCS2 Dispenser',
+      table: [
+        { year: 1, roi: '11%', roe: '55%' },
+        { year: 2, roi: '12%', roe: '60%' },
+        { year: 3, roi: '15%', roe: '75%' },
+        { year: 4, roi: '25%', roe: '125%' },
+        { year: 5, roi: '40%', roe: '200%' },
+        { year: 6, roi: '60%', roe: '300%' },
+        { year: 7, roi: '75%', roe: '375%' },
+        { year: 8, roi: '85%', roe: '425%' }
+      ]
+    },
+    '240kw': {
+      cost: '₹ 42,00,000',
+      loan: '₹ 33,60,000',
+      equity: '₹ 8,40,000',
+      roi: '42%',
+      subCost: '240 kW Highway Charging Hub',
+      table: [
+        { year: 1, roi: '14%', roe: '68%' },
+        { year: 2, roi: '15%', roe: '59%' },
+        { year: 3, roi: '19%', roe: '97%' },
+        { year: 4, roi: '33%', roe: '163%' },
+        { year: 5, roi: '50%', roe: '252%' },
+        { year: 6, roi: '74%', roe: '370%' },
+        { year: 7, roi: '91%', roe: '456%' },
+        { year: 8, roi: '98%', roe: '491%' }
+      ]
+    },
+    '360kw': {
+      cost: '₹ 62,00,000',
+      loan: '₹ 49,60,000',
+      equity: '₹ 12,40,000',
+      roi: '48%',
+      subCost: '360 kW Hyper-Charging Matrix',
+      table: [
+        { year: 1, roi: '18%', roe: '90%' },
+        { year: 2, roi: '20%', roe: '100%' },
+        { year: 3, roi: '26%', roe: '130%' },
+        { year: 4, roi: '42%', roe: '210%' },
+        { year: 5, roi: '65%', roe: '325%' },
+        { year: 6, roi: '90%', roe: '450%' },
+        { year: 7, roi: '110%', roe: '550%' },
+        { year: 8, roi: '120%', roe: '600%' }
+      ]
+    }
+  };
+
+  function updateCalculator(type, element) {
+    // Toggle active classes on cards
+    document.querySelectorAll('.option-card').forEach(card => card.classList.remove('active'));
+    element.classList.add('active');
+
+    // Retrieve data
+    const data = calcData[type];
+
+    // Update main cards
+    document.getElementById('val-cost').innerText = data.cost;
+    document.getElementById('sub-cost').innerText = data.subCost;
+    document.getElementById('val-loan').innerText = data.loan;
+    document.getElementById('val-equity').innerText = data.equity;
+    document.getElementById('val-roi').innerText = data.roi;
+
+    // Repopulate ROI Table
+    const tbody = document.getElementById('table-body');
+    tbody.innerHTML = '';
+    data.table.forEach(row => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="td-year">${row.year}</td>
+        <td class="td-roi">${row.roi}</td>
+        <td class="td-roe">${row.roe}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // Initialize Calculator on load
+  window.addEventListener('DOMContentLoaded', () => {
+    const defaultCard = document.querySelector('.option-card');
+    if (defaultCard) {
+      updateCalculator('60kw', defaultCard);
+    }
+  });
+
+  // ======= CUSTOM GLOW CURSOR =======
+  (id = () => {
+    const dot = document.getElementById('cursorDot');
+    const glow = document.getElementById('cursorGlow');
+    const pulse = document.getElementById('cursorPulse');
+    if (!dot || !glow || !pulse) return;
+    
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let glowX = mouseX;
+    let glowY = mouseY;
+    let isHovering = false;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      dot.style.left = mouseX + 'px';
+      dot.style.top = mouseY + 'px';
+      pulse.style.left = mouseX + 'px';
+      pulse.style.top = mouseY + 'px';
+    });
+
+    function animateGlow() {
+      glowX += (mouseX - glowX) * 0.25;
+      glowY += (mouseY - glowY) * 0.25;
+      glow.style.left = glowX + 'px';
+      glow.style.top = glowY + 'px';
+      requestAnimationFrame(animateGlow);
+    }
+    animateGlow();
+
+    window.addEventListener('mousedown', (e) => {
+      const wave = document.createElement('div');
+      wave.classList.add('cursor-wave');
+      wave.style.left = e.clientX + 'px';
+      wave.style.top = e.clientY + 'px';
+      if (isHovering) wave.style.borderColor = 'var(--blue)';
+      document.body.appendChild(wave);
+      setTimeout(() => wave.remove(), 600);
+    });
+
+    const interactables = document.querySelectorAll('a, button, input, textarea, select, .option-card');
+    interactables.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        isHovering = true;
+        dot.style.width = '10px';
+        dot.style.height = '10px';
+        dot.style.background = 'var(--blue)';
+        dot.style.boxShadow = '0 0 10px var(--blue), 0 0 20px var(--blue)';
+        glow.style.width = '56px';
+        glow.style.height = '56px';
+        glow.style.borderColor = 'rgba(37, 99, 235, 0.5)';
+        glow.style.backgroundColor = 'rgba(37, 99, 235, 0.05)';
+      });
+      el.addEventListener('mouseleave', () => {
+        isHovering = false;
+        dot.style.width = '6px';
+        dot.style.height = '6px';
+        dot.style.background = 'var(--teal)';
+        dot.style.boxShadow = '0 0 10px var(--teal), 0 0 20px var(--teal)';
+        glow.style.width = '36px';
+        glow.style.height = '36px';
+        glow.style.borderColor = 'rgba(0, 196, 154, 0.4)';
+        glow.style.backgroundColor = 'transparent';
+      });
+    });
+  })();
+
+  // ======= PARTICLE CANVAS BACKGROUND =======
+  (function() {
+    const canvas = document.getElementById('particleCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    const particles = [];
+    const PARTICLE_COUNT = 60;
+
+    function resize() {
+      width = canvas.width = canvas.offsetWidth;
+      height = canvas.height = canvas.offsetHeight;
+    }
+
+    function createParticle() {
+      const colors = [
+        'rgba(0,196,154,0.4)',
+        'rgba(0,196,154,0.25)',
+        'rgba(37,99,235,0.35)',
+        'rgba(37,99,235,0.2)',
+        'rgba(0,196,154,0.15)',
+        'rgba(37,99,235,0.15)'
+      ];
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.5 + 0.5,
+        dx: (Math.random() - 0.5) * 0.4,
+        dy: (Math.random() - 0.5) * 0.3,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      };
+    }
+
+    function init() {
+      resize();
+      particles.length = 0;
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push(createParticle());
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => {
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0) p.x = width;
+        if (p.x > width) p.x = 0;
+        if (p.y < 0) p.y = height;
+        if (p.y > height) p.y = 0;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resize);
+    init();
+    animate();
+  })();
+
+  // ======= 3D GLOW ENERGY LINES =======
+  (function() {
+    const c = document.getElementById('glowLinesCanvas');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    let W, H, scrollY = 0, lines = [];
+
+    function resize() {
+      W = c.width = document.documentElement.clientWidth;
+      H = c.height = document.documentElement.clientHeight;
+    }
+
+    function createLines() {
+      lines = [];
+      const count = 6;
+      for (let i = 0; i < count; i++) {
+        lines.push({
+          yBase: H * (0.15 + (i / count) * 0.7),
+          amplitude: 30 + Math.random() * 60,
+          frequency: 0.002 + Math.random() * 0.003,
+          speed: 0.3 + Math.random() * 0.5,
+          phase: Math.random() * Math.PI * 2,
+          lineWidth: 1 + Math.random() * 1.5,
+          color1: i % 2 === 0 ? [0, 196, 154] : [37, 99, 235],
+          opacity: 0.12 + Math.random() * 0.15
+        });
+      }
+    }
+
+    let frame = 0;
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      frame++;
+      const scrollOffset = scrollY * 0.3;
+
+      lines.forEach((line, idx) => {
+        ctx.beginPath();
+        const col = line.color1;
+        const grad = ctx.createLinearGradient(0, 0, W, 0);
+        grad.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+        grad.addColorStop(0.2, `rgba(${col[0]},${col[1]},${col[2]},${line.opacity})`);
+        grad.addColorStop(0.5, `rgba(${col[0]},${col[1]},${col[2]},${line.opacity * 1.8})`);
+        grad.addColorStop(0.8, `rgba(${col[0]},${col[1]},${col[2]},${line.opacity})`);
+        grad.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = line.lineWidth;
+        ctx.shadowColor = `rgba(${col[0]},${col[1]},${col[2]},0.6)`;
+        ctx.shadowBlur = 20;
+
+        const timeOffset = frame * line.speed * 0.01 + line.phase;
+
+        for (let x = 0; x <= W; x += 3) {
+          const y = line.yBase
+            + Math.sin(x * line.frequency + timeOffset) * line.amplitude
+            + Math.sin(x * line.frequency * 2.5 + timeOffset * 1.3) * (line.amplitude * 0.3)
+            - scrollOffset * (0.5 + idx * 0.15);
+
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.shadowBlur = 0;
+        const dotSpacing = 200 + idx * 40;
+        for (let x = dotSpacing / 2; x < W; x += dotSpacing) {
+          const y = line.yBase
+            + Math.sin(x * line.frequency + timeOffset) * line.amplitude
+            + Math.sin(x * line.frequency * 2.5 + timeOffset * 1.3) * (line.amplitude * 0.3)
+            - scrollOffset * (0.5 + idx * 0.15);
+
+          ctx.beginPath();
+          ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},0.9)`;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(x, y, 8, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},0.15)`;
+          ctx.fill();
+        }
+      });
+
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('scroll', () => { scrollY = window.pageYOffset; });
+    window.addEventListener('resize', () => { resize(); createLines(); });
+    resize();
+    createLines();
+    draw();
+  })();
+</script>
+</body>
+</html>

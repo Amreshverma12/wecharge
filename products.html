@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hardware | WeCharge EV</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    .product-badge {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: rgba(0, 196, 154, 0.15);
+      border: 1px solid var(--teal-primary);
+      padding: 6px 14px;
+      border-radius: 20px;
+      color: var(--teal-primary);
+      font-family: var(--font-accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      z-index: 10;
+    }
+    .dc-badge {
+      background: rgba(37, 99, 235, 0.15);
+      border-color: var(--blue-primary);
+      color: var(--blue-primary);
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin: 25px 0;
+      padding-top: 25px;
+      border-top: 1px solid var(--border-glass);
+    }
+    .spec-item {
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .spec-label {
+      font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;
+    }
+    .spec-val {
+      font-size: 14px; color: var(--text-white); font-weight: 500; font-family: var(--font-accent);
+    }
+    .product-img-container {
+      height: 250px; 
+      background: linear-gradient(180deg, rgba(15,32,64,0.8) 0%, rgba(10,22,40,1) 100%); 
+      display: flex; align-items: center; justify-content: center; 
+      position: relative;
+      overflow: hidden;
+    }
+    .product-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+      transition: transform 0.5s ease;
+    }
+    .glass-card:hover .product-img-container img {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-bg">
+    <div class="glow-orb glow-teal" style="top: 20%;"></div>
+    <div class="glow-orb glow-blue" style="bottom: 10%; right: 10%;"></div>
+  </div>
+
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="Logo.jpeg" alt="WeCharge EV">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html" class="active">Hardware</a></li>
+      <li><a href="partner.html">Network</a></li>
+      <li><a href="contact.html" class="btn btn-primary">Connect</a></li>
+    </ul>
+    <button class="mobile-menu-btn"><i class="ph-bold ph-list"></i></button>
+  </nav>
+
+  <section style="padding-top: 180px; text-align: center; max-width: 800px; margin: 0 auto;">
+    <h1 class="section-title reveal"><span class="text-gradient">Elite</span> Infrastructure</h1>
+    <p class="section-subtitle reveal delay-1" style="margin: 0 auto;">Authorized dealer for goEgo's ultra-premium charging dispensers. Built for reliability, designed for the future.</p>
+  </section>
+
+  <!-- AC Chargers Section -->
+  <section style="padding-top: 60px;">
+    <h2 class="section-title reveal text-gradient" style="font-size: 32px; margin-bottom: 40px;">AC Charging Lineup</h2>
+    <div class="grid-container">
+      
+      <!-- EAGLE -->
+      <div class="glass-card reveal delay-1" style="padding: 0;">
+        <div class="product-badge">TYPE-2 AC</div>
+        <div class="product-img-container">
+          <img src="Product info/WhatsApp Image 2026-06-11 at 9.35.21 PM.jpeg" alt="EAGLE Charger">
+        </div>
+        <div style="padding: 30px;">
+          <h3 style="font-family: var(--font-display); font-size: 28px; margin-bottom: 8px;">EAGLE 7.4</h3>
+          <p style="color: var(--teal-primary); font-weight: 600; font-family: var(--font-accent); letter-spacing: 1px; font-size: 13px;">SINGLE PHASE • WALL/POLE MOUNT</p>
+          
+          <div class="spec-grid">
+            <div class="spec-item"><span class="spec-label">Output</span><span class="spec-val">7.4 kW (32A)</span></div>
+            <div class="spec-item"><span class="spec-label">Input</span><span class="spec-val">1 Phase, 180-264V</span></div>
+            <div class="spec-item"><span class="spec-label">Auth</span><span class="spec-val">RFID + goME App</span></div>
+            <div class="spec-item"><span class="spec-label">Protection</span><span class="spec-val">IP65 (ARAI Cert)</span></div>
+          </div>
+          <a href="contact.html#contact-form" class="btn btn-outline" style="width: 100%; justify-content: center;">Request Quote</a>
+        </div>
+      </div>
+
+      <!-- FALCON 11 -->
+      <div class="glass-card reveal delay-2" style="padding: 0;">
+        <div class="product-badge">TYPE-2 AC</div>
+        <div class="product-img-container">
+          <img src="Product info/WhatsApp Image 2026-06-11 at 9.35.22 PM (1).jpeg" alt="FALCON 11 Charger">
+        </div>
+        <div style="padding: 30px;">
+          <h3 style="font-family: var(--font-display); font-size: 28px; margin-bottom: 8px;">FALCON 11</h3>
+          <p style="color: var(--teal-primary); font-weight: 600; font-family: var(--font-accent); letter-spacing: 1px; font-size: 13px;">THREE PHASE • COMMERCIAL AC</p>
+          
+          <div class="spec-grid">
+            <div class="spec-item"><span class="spec-label">Output</span><span class="spec-val">11 kW (16A/phase)</span></div>
+            <div class="spec-item"><span class="spec-label">Input</span><span class="spec-val">3 Phase, 400-415V</span></div>
+            <div class="spec-item"><span class="spec-label">Network</span><span class="spec-val">OCPP 1.6, Wi-Fi/4G</span></div>
+            <div class="spec-item"><span class="spec-label">Protection</span><span class="spec-val">IP65 (ARAI Cert)</span></div>
+          </div>
+          <a href="contact.html#contact-form" class="btn btn-outline" style="width: 100%; justify-content: center;">Request Quote</a>
+        </div>
+      </div>
+
+      <!-- HORNBILL -->
+      <div class="glass-card reveal delay-3" style="padding: 0;">
+        <div class="product-badge">DUAL AC</div>
+        <div class="product-img-container">
+          <img src="Product info/WhatsApp Image 2026-06-11 at 9.35.22 PM.jpeg" alt="HORNBILL Charger">
+        </div>
+        <div style="padding: 30px;">
+          <h3 style="font-family: var(--font-display); font-size: 28px; margin-bottom: 8px;">HORNBILL</h3>
+          <p style="color: var(--teal-primary); font-weight: 600; font-family: var(--font-accent); letter-spacing: 1px; font-size: 13px;">DUAL 7.4kW • PEDESTAL MOUNT</p>
+          
+          <div class="spec-grid">
+            <div class="spec-item"><span class="spec-label">Output</span><span class="spec-val">2 x 7.4 kW (32A)</span></div>
+            <div class="spec-item"><span class="spec-label">Display</span><span class="spec-val">7" TFT Screen</span></div>
+            <div class="spec-item"><span class="spec-label">Network</span><span class="spec-val">OCPP 1.6, Wi-Fi/4G</span></div>
+            <div class="spec-item"><span class="spec-label">Protection</span><span class="spec-val">IP54 (ARAI Cert)</span></div>
+          </div>
+          <a href="contact.html#contact-form" class="btn btn-outline" style="width: 100%; justify-content: center;">Request Quote</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DC Chargers Section -->
+  <section style="padding-top: 0;">
+    <h2 class="section-title reveal text-gradient" style="font-size: 32px; margin-bottom: 40px; color: var(--blue-primary);">DC Fast Charging Lineup</h2>
+    <div class="grid-container">
+      
+      <!-- KITE 240 -->
+      <div class="glass-card reveal delay-1" style="padding: 0; border-color: rgba(37, 99, 235, 0.3);">
+        <div class="product-badge dc-badge">DUAL CCS2 DC</div>
+        <div class="product-img-container">
+          <i class="ph-duotone ph-battery-charging-vertical" style="font-size: 80px; color: var(--blue-primary); opacity: 0.5;"></i>
+        </div>
+        <div style="padding: 30px;">
+          <h3 style="font-family: var(--font-display); font-size: 28px; margin-bottom: 8px;">KITE 240</h3>
+          <p style="color: var(--blue-primary); font-weight: 600; font-family: var(--font-accent); letter-spacing: 1px; font-size: 13px;">HIGHWAY ULTRA-FAST CHARGER</p>
+          
+          <div class="spec-grid">
+            <div class="spec-item"><span class="spec-label">Max Output</span><span class="spec-val">240 kW</span></div>
+            <div class="spec-item"><span class="spec-label">Output Voltage</span><span class="spec-val">300 to 1000V DC</span></div>
+            <div class="spec-item"><span class="spec-label">Guns</span><span class="spec-val">4 / 6 / 8 (CCS2)</span></div>
+            <div class="spec-item"><span class="spec-label">Protection</span><span class="spec-val">IP54, ISO 15118</span></div>
+          </div>
+          <a href="contact.html#contact-form" class="btn btn-primary" style="width: 100%; justify-content: center; background: var(--blue-primary); box-shadow: 0 4px 20px var(--blue-glow);">Request Quote</a>
+        </div>
+      </div>
+
+      <!-- KITE 360 -->
+      <div class="glass-card reveal delay-2" style="padding: 0; border-color: rgba(37, 99, 235, 0.3);">
+        <div class="product-badge dc-badge">DUAL CCS2 DC</div>
+        <div class="product-img-container">
+          <i class="ph-duotone ph-lightning" style="font-size: 80px; color: var(--blue-primary); opacity: 0.5;"></i>
+        </div>
+        <div style="padding: 30px;">
+          <h3 style="font-family: var(--font-display); font-size: 28px; margin-bottom: 8px;">KITE 360</h3>
+          <p style="color: var(--blue-primary); font-weight: 600; font-family: var(--font-accent); letter-spacing: 1px; font-size: 13px;">MASSIVE HIGHWAY HUB</p>
+          
+          <div class="spec-grid">
+            <div class="spec-item"><span class="spec-label">Max Output</span><span class="spec-val">360 kW (600A)</span></div>
+            <div class="spec-item"><span class="spec-label">Output Voltage</span><span class="spec-val">300 to 1000V DC</span></div>
+            <div class="spec-item"><span class="spec-label">Guns</span><span class="spec-val">4 / 6 / 8 / 12 (CCS2)</span></div>
+            <div class="spec-item"><span class="spec-label">Protection</span><span class="spec-val">IP54, ISO 15118</span></div>
+          </div>
+          <a href="contact.html#contact-form" class="btn btn-primary" style="width: 100%; justify-content: center; background: var(--blue-primary); box-shadow: 0 4px 20px var(--blue-glow);">Request Quote</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 One Energy for India Pvt. Ltd. | Premium EV Infrastructure</p>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+
+    const menuBtn = document.querySelector('.mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+    const menuIcon = menuBtn.querySelector('i');
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      if(navLinks.classList.contains('active')) menuIcon.classList.replace('ph-list', 'ph-x');
+      else menuIcon.classList.replace('ph-x', 'ph-list');
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
